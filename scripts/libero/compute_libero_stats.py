@@ -4,9 +4,12 @@ import json
 import h5py
 import numpy as np
 
-DATASET ="/Users/anabellafalk/cs6758/LIBERO/libero/datasets/libero_object"
-SPLITS = "configs/libero_dataset_splits.json"
-OUTPUT = "configs/libero_robot_state_stats.json"
+DATASET = "/Users/anabellafalk/cs6758/LIBERO/libero/datasets/libero_object"
+
+EXPERIMENT = 5  # Change to 1, 2, 3, 4, or 5
+
+SPLITS = f"configs/ood_experiments/experiment_{EXPERIMENT}.json"
+OUTPUT = f"configs/ood_experiments/experiment_{EXPERIMENT}_robot_state_stats.json"
 
 with open(SPLITS, "r") as f:
     splits = json.load(f)
