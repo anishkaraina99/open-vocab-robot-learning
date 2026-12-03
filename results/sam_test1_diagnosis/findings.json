@@ -1,0 +1,22 @@
+{
+  "native128_soup_policy": {
+    "success": false,
+    "steps": 400,
+    "seconds": 596.4386171370006
+  },
+  "expert_action_replay": {
+    "success": true,
+    "steps": 159
+  },
+  "cache_audit": {
+    "identical_nonempty_target_basket_masks": 3421,
+    "soup_frames": 7808
+  },
+  "limitations": [
+    "Expert replay establishes this task can succeed with recorded actions; it does not certify every policy input.",
+    "The four stored-frame cached/fresh comparisons match; they do not establish semantic correctness.",
+    "Native-resolution policy failure shows the resolution change alone is insufficient.",
+    "The demonstrated target is the blue/yellow can at the back, not the red/green can at the front.",
+    "Local CPU prompt probes are diagnostic examples, not a detector accuracy benchmark or policy success guarantee."
+  ]
+}

@@ -223,7 +223,8 @@ __marimo__/
 data/
 checkpoints/
 
-# macOS and Python files
+# Local OS files and isolated experiment environments
 .DS_Store
-__pycache__/
-*.pyc
+.venv-sam/
+.venv-gpu/
+.libero-config/

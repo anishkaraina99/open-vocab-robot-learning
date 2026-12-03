@@ -1,0 +1,20 @@
+{
+  "mse": 0.23602727481297084,
+  "samples": 2,
+  "per_action_mse": [
+    0.00459037721157074,
+    2.3612239601789042e-05,
+    0.0007384609780274332,
+    0.007304055616259575,
+    0.00558295426890254,
+    0.007460815366357565,
+    1.6264907121658325
+  ],
+  "per_task_mse": {
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket": 0.23602728332792008
+  },
+  "checkpoint": "checkpoints/libero_rgb_smoke/best.pt",
+  "frame_limit": 2,
+  "max_batches": null,
+  "evaluation": "held_out_action_MSE_not_rollout_success"
+}

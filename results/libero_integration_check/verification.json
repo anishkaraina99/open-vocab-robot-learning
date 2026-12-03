@@ -1,0 +1,18 @@
+{
+  "purpose": "integration_only_not_comparative_performance",
+  "upstream_revision": "c39995b",
+  "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+  "train_frames": 2,
+  "validation_frames": 2,
+  "test_frames": 2,
+  "epochs": 1,
+  "pretrained": [
+    "ResNet18",
+    "CLIP ViT-B/32",
+    "Grounding DINO tiny",
+    "SAM ViT-B"
+  ],
+  "fresh_perception_matches_cache": true,
+  "closed_loop_tested": false,
+  "full_training_completed": false
+}

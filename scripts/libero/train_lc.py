@@ -3,6 +3,7 @@ import os
 import sys
 import json
 import argparse
+from pathlib import Path
 import random
 
 import torch
@@ -11,13 +12,13 @@ import numpy as np
 
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "src/policies")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/policies"))
 
 from dataset_libero import LIBERODataset
 from lc_model import LanguageConditionedPolicy
 from encode_text_embeddings import encode_instructions
 
-DATASET = "/Users/anabellafalk/cs6758/LIBERO/libero/datasets/libero_object"
+DATASET = "data/libero/libero_object"
 
 def get_instruction(task_name):
     """Convert LIBERO task filename into a natural-language instruction."""
@@ -36,6 +37,7 @@ def main():
     parser.add_argument("--experiment", type=int, choices=[1, 2, 3, 4, 5], required=True)
     parser.add_argument("--run-name", type=str, default="lc_baseline")
 
+    parser.add_argument("--dataset-dir", default=DATASET)
     args = parser.parse_args()
 
     # Reproducibility
@@ -55,7 +57,7 @@ def main():
 
     # Paths
     dataset_dir = (
-        DATASET
+        args.dataset_dir
     )
 
     # Experiment-specific paths
