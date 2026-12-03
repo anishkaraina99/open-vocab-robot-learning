@@ -28,9 +28,10 @@ def main():
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "--checkpoint",
-        type=str,
-        default="checkpoints/lc_baseline/best.pt",
+        "--experiment",
+        type=int,
+        choices=[1, 2, 3, 4, 5],
+        required=True,
     )
 
     parser.add_argument("--batch-size", type=int, default=16)
@@ -42,6 +43,12 @@ def main():
     )
 
     parser.add_argument("--dataset-dir", default=DATASET)
+    parser.add_argument(
+        "--checkpoint",
+        type=str,
+        default=None,
+    )
+
     args = parser.parse_args()
 
     # Device
@@ -58,7 +65,15 @@ def main():
         args.dataset_dir
     )
 
-    splits_path = "configs/libero_dataset_splits.json"
+    splits_path = f"configs/ood_experiments/experiment_{args.experiment}.json"
+
+    run_name = f"{args.run_name}_experiment_{args.experiment}"
+
+    checkpoint_path = args.checkpoint or os.path.join(
+        "checkpoints",
+        run_name,
+        "best.pt",
+    )
 
     # Load test dataset
     test_dataset = LIBERODataset(
@@ -78,7 +93,7 @@ def main():
 
     # Load checkpoint
     checkpoint = torch.load(
-        args.checkpoint,
+        checkpoint_path,
         map_location=device,
         weights_only=True,
     )
@@ -132,6 +147,9 @@ def main():
     per_action_squared_error = torch.zeros(7)
     total_samples = 0
 
+    # Per-task evaluation metrics
+    task_metrics = {}
+
     # Evaluation loop
     with torch.no_grad():
 
@@ -152,6 +170,24 @@ def main():
                 states,
                 language,
             )
+
+            # Accumulate metrics separately for each task
+            for i, task_name in enumerate(batch["task_name"]):
+
+                if task_name not in task_metrics:
+                    task_metrics[task_name] = {
+                        "squared_error": 0.0,
+                        "elements": 0,
+                        "samples": 0,
+                    }
+
+                task_error = (
+                    (predictions[i] - actions[i]) ** 2
+                )
+
+                task_metrics[task_name]["squared_error"] += task_error.sum().item()
+                task_metrics[task_name]["elements"] += task_error.numel()
+                task_metrics[task_name]["samples"] += 1
 
             total_squared_error += criterion(
                 predictions, actions
@@ -179,23 +215,40 @@ def main():
         per_action_squared_error / total_samples
     ).tolist()
 
+    # Calculate per-task metrics
+    per_task_results = {}
+
+    for task_name, metrics in task_metrics.items():
+
+        per_task_results[task_name] = {
+            "samples": metrics["samples"],
+            "mse": (
+                metrics["squared_error"] / metrics["elements"]
+            ),
+        }
+
     # Save results
     results = {
-        "checkpoint": args.checkpoint,
+        "experiment": args.experiment,
+        "checkpoint": checkpoint_path,
+        "split_config": splits_path,
         "test_samples": total_samples,
         "test_mse": test_mse,
         "per_action_mse": per_action_mse,
+        "per_task_mse": per_task_results,
         "tasks": task_names,
     }
 
     results_dir = os.path.join(
-        "results", args.run_name
+        "results",
+        run_name,
     )
 
     os.makedirs(results_dir, exist_ok=True)
 
     results_path = os.path.join(
-        results_dir, "test_results.json"
+        results_dir,
+        "test_results.json",
     )
 
     with open(results_path, "w") as f:
@@ -204,9 +257,19 @@ def main():
     test_dataset.close()
 
     print("\nOffline evaluation complete!")
+    print("Experiment:", args.experiment)
     print(f"Test MSE: {test_mse:.6f}")
     print("Per-action MSE:", per_action_mse)
-    print("Saved:", results_path)
+
+    print("\nPer-task MSE:")
+    for task_name, metrics in per_task_results.items():
+        print(
+            f"  {task_name}: "
+            f"MSE={metrics['mse']:.6f}, "
+            f"samples={metrics['samples']}"
+        )
+
+    print("\nSaved:", results_path)
 
 
 if __name__ == "__main__":

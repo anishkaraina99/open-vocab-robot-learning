@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--max-batches", type=int, default=None)
+    parser.add_argument("--experiment", type=int, choices=[1, 2, 3, 4, 5], required=True)
     parser.add_argument("--run-name", type=str, default="lc_baseline")
 
     parser.add_argument("--dataset-dir", default=DATASET)
@@ -59,15 +60,23 @@ def main():
         args.dataset_dir
     )
 
-    splits_path = "configs/libero_dataset_splits.json"
-    stats_path = "configs/libero_robot_state_stats.json"
+    # Experiment-specific paths
+    splits_path = (
+        f"configs/ood_experiments/experiment_{args.experiment}.json"
+    )
+
+    stats_path = (
+        f"configs/ood_experiments/experiment_{args.experiment}_robot_state_stats.json"
+    )
+
+    run_name = f"{args.run_name}_experiment_{args.experiment}"
 
     checkpoint_dir = os.path.join(
-        "checkpoints", args.run_name
+        "checkpoints", run_name
     )
 
     results_dir = os.path.join(
-        "results", args.run_name
+        "results", run_name
     )
 
     os.makedirs(checkpoint_dir, exist_ok=True)
@@ -156,7 +165,9 @@ def main():
 
     # Save experiment configuration
     config = {
-        "run_name": args.run_name,
+        "run_name": run_name,
+        "experiment": args.experiment,
+        "split_config": splits_path,
         "epochs": args.epochs,
         "batch_size": args.batch_size,
         "learning_rate": args.lr,
