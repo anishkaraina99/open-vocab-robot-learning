@@ -1,5 +1,4 @@
 """Closed-loop LIBERO evaluation from held-out demonstration initial states."""
-import os
 import sys
 import json
 import argparse
@@ -15,10 +14,108 @@ sys.path.insert(0, "src/policies")
 from lc_model import LanguageConditionedPolicy
 from encode_text_embeddings import encode_instructions
 
+SCENE_ID_TO_NAME = {
+    1: "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    2: "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+    3: "pick_up_the_butter_and_place_it_in_the_basket",
+    4: "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    5: "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    6: "pick_up_the_ketchup_and_place_it_in_the_basket",
+    7: "pick_up_the_milk_and_place_it_in_the_basket",
+    8: "pick_up_the_orange_juice_and_place_it_in_the_basket",
+    9: "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    10: "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+}
 
-def instruction_for(task_name):
-    # Must stay identical to train_lc.py / evaluate_lc.py.
+SCENE_OBJECTS = {
+    1 : ["alphabet soup", "salad dressing", "tomato sauce", "milk", "cream cheese", "butter"],
+    2 : ["bbq sauce", "chocolate pudding", "cream cheese", "ketchup", "alphabet soup", "salad dressing"],
+    3 : ["butter", "tomato sauce", "ketchup", "bbq sauce", "orange juice", "chocolate pudding"],
+    4 : ["chocolate pudding", "salad dressing", "ketchup", "bbq sauce", "orange juice", "alphabet soup"],
+    5 : ["cream cheese", "alphabet soup", "tomato sauce", "orange juice", "milk", "butter"],
+    6 : ["ketchup", "alphabet soup", "bbq sauce", "milk", "salad dressing", "cream cheese"],
+    7 : ["milk", "orange juice", "cream cheese", "butter", "chocolate pudding", "tomato sauce"],
+    8 : ["orange juice", "salad dressing", "ketchup", "bbq sauce", "butter", "chocolate pudding"],
+    9 : ["salad dressing", "alphabet soup", "tomato sauce", "milk", "ketchup", "cream cheese"],
+    10 : ["tomato sauce", "orange juice", "milk", "bbq sauce", "chocolate pudding", "butter"]
+}
+
+OBJECT_TASK_NAMES = {
+    "alphabet soup": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "bbq sauce": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+    "butter": "pick_up_the_butter_and_place_it_in_the_basket",
+    "chocolate pudding": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "cream cheese": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "ketchup": "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "milk": "pick_up_the_milk_and_place_it_in_the_basket",
+    "orange juice": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+    "salad dressing": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "tomato sauce": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+}
+
+EVALUATION_PAIRS = [
+    (scene_id, object_name)
+    for scene_id, objects in SCENE_OBJECTS.items()
+    for object_name in objects
+]
+
+assert len(EVALUATION_PAIRS) == 60
+
+def instruction_for_object(object_name):
+    task_name = OBJECT_TASK_NAMES[object_name]
     return task_name.replace("_", " ").capitalize() + "."
+
+
+def object_instance_name(object_name):
+    """Convert a human-readable object name to its BDDL instance name."""
+    return object_name.replace(" ", "_") + "_1"
+
+
+def check_target_success(env, target_object_instance):
+    """
+    Check whether the specified object is inside the basket
+    using LIBERO's native In predicate.
+    """
+    # OffScreenRenderEnv wraps the actual BDDL domain environment.
+    domain_env = env.env
+
+    original_goal = domain_env.parsed_problem["goal_state"]
+
+    if not original_goal:
+        raise ValueError("Environment has no parsed BDDL goal.")
+
+    if len(original_goal[0]) != 3:
+        raise ValueError(f"Unexpected BDDL goal structure: {original_goal}")
+
+    original_predicate = original_goal[0][0]
+    basket_region = original_goal[0][2]
+
+    if original_predicate.lower() != "in":
+        raise ValueError(
+            f"Expected native In predicate, got {original_predicate!r}"
+        )
+
+    if target_object_instance not in domain_env.object_states_dict:
+        raise KeyError(
+            f"Object {target_object_instance!r} not found. "
+            f"Available objects: "
+            f"{list(domain_env.object_states_dict.keys())}"
+        )
+
+    if basket_region not in domain_env.object_states_dict:
+        raise KeyError(
+            f"Basket region {basket_region!r} not found."
+        )
+
+    try:
+        domain_env.parsed_problem["goal_state"] = [
+            (original_predicate, target_object_instance, basket_region)
+        ]
+
+        return bool(domain_env._check_success())
+
+    finally:
+        domain_env.parsed_problem["goal_state"] = original_goal
 
 
 def read_test_demos(split_file):
@@ -50,17 +147,21 @@ def robot_state_from_obs(obs):
     return state
 
 
-def image_from_obs(obs):
+def image_from_obs(obs, output_size=128):
     image = np.asarray(obs["agentview_image"])
 
     if image.ndim != 3 or image.shape[-1] != 3:
         raise ValueError(f"Expected HxWx3 agentview image, got {image.shape}")
-    
-    image = np.rot90(image, 2)      # Rotate simulator images 180 degrees to match training images
+
+    image = np.rot90(image, 2)
     image = np.ascontiguousarray(image)
 
-    if image.shape[:2] != (128, 128):
-        image = cv2.resize(image, (128, 128), interpolation=cv2.INTER_AREA)
+    if output_size is not None:
+        image = cv2.resize(
+            image,
+            (output_size, output_size),
+            interpolation=cv2.INTER_AREA
+        )
 
     return image
 
@@ -77,17 +178,8 @@ def policy_action(model, image, state, language, device):
     return np.clip(action, -1.0, 1.0)
 
 
-def check_success(env):
-    if hasattr(env, "check_success"):
-        return bool(env.check_success())
-    if hasattr(env, "_check_success"):
-        return bool(env._check_success())
-    
-    raise AttributeError("LIBERO env has no check_success() method")
-
-
 def rollout_one(env, hdf5_path, demo_name, model, language, device,
-                horizon, video_path):
+                horizon, video_path, target_object):
     with h5py.File(hdf5_path, "r") as f:
         demo_key = f"data/{demo_name}"
 
@@ -124,15 +216,27 @@ def rollout_one(env, hdf5_path, demo_name, model, language, device,
     writer = None
     if video_path is not None:
         video_path.parent.mkdir(parents=True, exist_ok=True)
-        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"mp4v"),
-                                 20, (128, 128))
+        writer = cv2.VideoWriter(
+            str(video_path),
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            20,
+            (512, 512)
+        )
         if not writer.isOpened():
             raise RuntimeError(f"Could not create video {video_path}")
 
     success, steps = False, 0
     try:
         for t in range(horizon):
-            image = image_from_obs(obs)
+            # High-resolution image for video recording.
+            video_image = image_from_obs(obs, output_size=None)
+
+            # Low-resolution image for policy input.
+            image = cv2.resize(
+                video_image,
+                (128, 128),
+                interpolation=cv2.INTER_AREA
+            )
 
             # At t=0, use the exact precomputed state representation that
             # was supplied to the policy during training. After the first
@@ -145,11 +249,16 @@ def rollout_one(env, hdf5_path, demo_name, model, language, device,
 
             action = policy_action(model, image, state, language, device)
             if writer is not None:
-                writer.write(cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                video_frame = cv2.resize(
+                    video_image,
+                    (512, 512),
+                    interpolation=cv2.INTER_CUBIC
+                )
+                writer.write(cv2.cvtColor(video_frame, cv2.COLOR_RGB2BGR))
             obs, reward, done, info = env.step(action.tolist())
             steps = t + 1
 
-            if check_success(env):
+            if check_target_success(env, object_instance_name(target_object)):
                 success = True
                 break
             if done:
@@ -168,20 +277,12 @@ def main():
     parser.add_argument("--checkpoint", default="checkpoints/lc_baseline/best.pt")
     parser.add_argument("--dataset-dir", default="LIBERO/libero/datasets/libero_object")
     parser.add_argument("--splits", default="configs/libero_dataset_splits.json")
-    parser.add_argument("--task-name", default=None,
-                        help="One task from the test split; default is the first sorted task")
-    parser.add_argument("--all-tasks", action="store_true",
-                        help="Evaluate all tasks represented in the test split")
-    parser.add_argument("--limit", type=int, default=None,
-                        help="Maximum held-out demos per task")
     parser.add_argument("--horizon", type=int, default=400)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--no-video", action="store_true")
     parser.add_argument("--output-dir", default="results/lc_baseline/test_rollouts")
     args = parser.parse_args()
 
-    if args.limit is not None and args.limit < 1:
-        parser.error("--limit must be positive")
     if args.horizon < 1:
         parser.error("--horizon must be positive")
 
@@ -204,17 +305,19 @@ def main():
     model.eval()
 
     test_demos = read_test_demos(split_file)
-    available_tasks = sorted({task for task, _ in test_demos})
-    if args.task_name:
-        if args.task_name not in available_tasks:
-            raise ValueError(f"{args.task_name} is not in test split. Tasks: {available_tasks}")
-        tasks = [args.task_name]
-    else:
-        tasks = available_tasks if args.all_tasks else [available_tasks[0]]
 
-    # Use the same task-name-derived text as training, not task.language.
-    encoded = encode_instructions([instruction_for(t) for t in tasks]).detach().cpu()
-    language = {t: encoded[i:i+1].to(device) for i, t in enumerate(tasks)}
+    # Precompute one CLIP embedding for each scene/object instruction.
+    instructions = [
+        instruction_for_object(object_name)
+        for _, object_name in EVALUATION_PAIRS
+    ]
+
+    embeddings = encode_instructions(instructions).detach().cpu()
+
+    language = {
+        pair: embeddings[i:i+1].to(device)
+        for i, pair in enumerate(EVALUATION_PAIRS)
+    }
 
     from libero.libero import benchmark, get_libero_path
     from libero.libero.envs import OffScreenRenderEnv
@@ -222,60 +325,175 @@ def main():
     task_lookup = {suite.get_task(i).name: suite.get_task(i) for i in range(suite.n_tasks)}
 
     all_results = []
-    for task_name in tasks:
-        if task_name not in task_lookup:
-            raise KeyError(f"{task_name} is not a task in libero_object")
+
+    # We assume scene IDs 1-10 correspond to the task order
+    # in the LIBERO-Object benchmark.
+    if suite.n_tasks != len(SCENE_OBJECTS):
+        raise ValueError(
+            f"Expected {len(SCENE_OBJECTS)} LIBERO-Object tasks, "
+            f"found {suite.n_tasks}"
+        )
+
+    # Group held-out demos by task.
+    demos_by_task = {}
+    for task_name, demo_name in test_demos:
+        demos_by_task.setdefault(task_name, []).append(demo_name)
+
+    for scene_id, objects in SCENE_OBJECTS.items():
+        # Retrieve the original LIBERO task associated with this scene.
+        task_name = SCENE_ID_TO_NAME[scene_id]
         task = task_lookup[task_name]
-        bddl = Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
+
+        if task_name not in demos_by_task:
+            raise ValueError(
+                f"No held-out demonstrations found for scene {scene_id}, "
+                f"task {task_name}"
+            )
+
+        demos = demos_by_task[task_name]
+
+        selected_demos = sorted(
+            demos,
+            key=lambda x: int(x.split("_")[1])
+        )
+
+        if not selected_demos:
+            raise ValueError(
+                f"No held-out demonstrations found for scene {scene_id}"
+            )
+
+        print(
+            f"\nUsing {len(selected_demos)} held-out initial demos: "
+            f"{selected_demos}",
+            flush=True
+        )
+
+        bddl = (
+            Path(get_libero_path("bddl_files"))
+            / task.problem_folder
+            / task.bddl_file
+        )
+
         if not bddl.is_file():
             raise FileNotFoundError(f"BDDL file not found: {bddl}")
+
         hdf5_path = dataset_dir / f"{task_name}_demo.hdf5"
+
         if not hdf5_path.is_file():
             raise FileNotFoundError(f"Task HDF5 not found: {hdf5_path}")
-        demos = [demo for name, demo in test_demos if name == task_name]
-        if args.limit is not None:
-            demos = demos[:args.limit]
 
-        print(f"\n{task_name}: evaluating {len(demos)} held-out demos", flush=True)
-        env = OffScreenRenderEnv(bddl_file_name=str(bddl), camera_heights=128, camera_widths=128)
+        print(
+            f"\nScene {scene_id}: {task_name}",
+            flush=True
+        )
+
+        env = OffScreenRenderEnv(
+            bddl_file_name=str(bddl),
+            camera_heights=512,
+            camera_widths=512
+        )
         env.seed(args.seed)
+
         try:
-            for i, demo_name in enumerate(demos):
-                print(f"  [{i+1}/{len(demos)}] {demo_name}", flush=True)
-                video = None if args.no_video else output_dir / task_name / f"{demo_name}.mp4"
-                result = rollout_one(env, hdf5_path, demo_name, model,
-                                     language[task_name], device, args.horizon,
-                                     video)
-                result["task_name"] = task_name
-                all_results.append(result)
-                print(f"    {'SUCCESS' if result['success'] else 'FAILED'} ({result['steps']} steps)", flush=True)
-                with open(output_dir / "episodes.json", "w") as f:
-                    json.dump(all_results, f, indent=2)
+            for demo_name in selected_demos:
+                print(f"\n  Initial demo: {demo_name}", flush=True)
+
+                for object_name in objects:
+                    print(
+                        f"  Evaluating target: {object_name}",
+                        flush=True
+                    )
+
+                    video = None
+                    if not args.no_video:
+                        video = (
+                            output_dir
+                            / f"scene_{scene_id:02d}"
+                            / f"{object_name.replace(' ', '_')}.mp4"
+                        )
+
+                    result = rollout_one(
+                        env=env,
+                        hdf5_path=hdf5_path,
+                        demo_name=demo_name,
+                        model=model,
+                        language=language[(scene_id, object_name)],
+                        device=device,
+                        horizon=args.horizon,
+                        video_path=video,
+                        target_object=object_name,
+                    )
+
+                    result["scene_id"] = scene_id
+                    result["task_name"] = task_name
+                    result["target_object"] = object_name
+                    result["instruction"] = instruction_for_object(object_name)
+                    result["initial_demo"] = demo_name
+
+                    all_results.append(result)
+
+                    print(
+                        f"    {'SUCCESS' if result['success'] else 'FAILED'} "
+                        f"({result['steps']} steps)",
+                        flush=True
+                    )
+
+                    # Save progress after every rollout.
+                    with open(output_dir / "episodes.json", "w") as f:
+                        json.dump(all_results, f, indent=2)
+        
         finally:
             env.close()
 
-    per_task = {}
-    for task_name in tasks:
-        rows = [r for r in all_results if r["task_name"] == task_name]
+    per_scene_object = {}
+
+    for scene_id, object_name in EVALUATION_PAIRS:
+        rows = [
+            r for r in all_results
+            if r["scene_id"] == scene_id
+            and r["target_object"] == object_name
+        ]
+
         wins = [r for r in rows if r["success"]]
-        per_task[task_name] = {
-            "episodes": len(rows), "successes": len(wins),
+
+        per_scene_object[f"scene_{scene_id}_{object_name.replace(' ', '_')}"] = {
+            "scene_id": scene_id,
+            "target_object": object_name,
+            "episodes": len(rows),
+            "successes": len(wins),
             "success_rate": len(wins) / len(rows) if rows else 0.0,
-            "average_success_steps": float(np.mean([r["steps"] for r in wins])) if wins else None,
+            "average_success_steps": (
+                float(np.mean([r["steps"] for r in wins]))
+                if wins else None
+            ),
         }
+
     successes = sum(r["success"] for r in all_results)
+
     summary = {
-        "checkpoint": str(checkpoint_path), "dataset_dir": str(dataset_dir),
-        "split": "test", "initial_state_source": "held-out demo states[0]",
-        "benchmark": "libero_object", "tasks": per_task,
-        "num_episodes": len(all_results), "num_successes": int(successes),
-        "success_rate": successes / len(all_results) if all_results else 0.0,
+        "checkpoint": str(checkpoint_path),
+        "dataset_dir": str(dataset_dir),
+        "split": "test",
+        "initial_state_source": "held-out demo states[0]",
+        "benchmark": "libero_object",
+        "evaluation_design": "10 scenes x 6 target objects",
+        "num_episodes": len(all_results),
+        "num_successes": int(successes),
+        "success_rate": (
+            successes / len(all_results) if all_results else 0.0
+        ),
         "horizon": args.horizon,
+        "scene_object_results": per_scene_object,
         "episodes": all_results,
     }
+
     with open(output_dir / "summary.json", "w") as f:
         json.dump(summary, f, indent=2)
-    print(f"\nOverall success: {successes}/{len(all_results)} ({summary['success_rate']:.1%})")
+
+    print(
+        f"\nOverall success: {successes}/{len(all_results)} "
+        f"({summary['success_rate']:.1%})"
+    )
     print("Saved:", output_dir / "summary.json")
 
 
