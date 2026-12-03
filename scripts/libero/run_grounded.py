@@ -49,7 +49,42 @@ def run_epoch(model, loader, embeddings, representation, device, optimizer=None,
         raise ValueError('No samples were evaluated')
     return {'mse': total_error / count, 'samples': count // len(per_action),
             'per_action_mse': (per_action / (count // len(per_action))).tolist(),
-            'per_task_mse': {k: v[0] / v[1] for k, v in by_task.items()}}
+            'per_task_mse': {k: v[0] / v[1] for k, v in by_task.items()},
+            'per_task_samples': {k: v[1] // len(per_action) for k, v in by_task.items()}}
+
+
+def group_test_metrics(metrics, training_demos):
+    """Separate seen-task demo holdouts from entirely held-out tasks.
+
+    Frame-weighted MSE matches the full report; macro MSE weights tasks equally.
+    These are offline action errors, not scene/object intervention success rates.
+    """
+    seen = {x.split('/')[0] for x in training_demos}
+    groups = {}
+    for label, familiar in [('id_demo_holdout', True), ('task_ood', False)]:
+        tasks = sorted(t for t in metrics['per_task_mse'] if (t in seen) == familiar)
+        samples = sum(metrics['per_task_samples'][t] for t in tasks)
+        groups[label] = {
+            'tasks': tasks, 'samples': samples,
+            'mse': (sum(metrics['per_task_mse'][t] * metrics['per_task_samples'][t]
+                        for t in tasks) / samples if samples else None),
+            'macro_task_mse': (sum(metrics['per_task_mse'][t] for t in tasks) / len(tasks)
+                               if tasks else None),
+        }
+    return groups
+
+
+def validate_perception_metadata(actual, expected, representation):
+    keys = ['detector', 'prompts', 'image_transform', 'image_shape']
+    if representation == 'masks':
+        keys.append('sam')
+    for task, meta in actual.items():
+        if task not in expected:
+            raise ValueError(f'Checkpoint lacks perception metadata for {task}; '
+                             'train a new checkpoint with the OOD split and current runner')
+        for key in keys:
+            if meta[key] != expected[task][key]:
+                raise ValueError(f'Perception mismatch: {task}/{key}')
 
 
 def selected_state_statistics(dataset):
@@ -134,22 +169,29 @@ def main():
         test = dataset('test')
         model = make_policy(a.policy, pretrained=False, **checkpoint['dimensions']).to(device)
         model.load_state_dict(checkpoint['model_state_dict'])
-        # Reject perception settings changed between training and evaluation.
-        for task, meta in test.cache_metadata.items():
-            expected = checkpoint['perception_metadata'][task]
-            keys = ['detector', 'prompts', 'image_transform', 'image_shape']
-            if a.policy == 'masks':
-                keys.append('sam')
-            for key in keys:
-                if meta[key] != expected[key]:
-                    raise ValueError(f'Perception mismatch: {task}/{key}')
+        # Includes test-only tasks recorded before training; no test actions were fitted.
+        validate_perception_metadata(test.cache_metadata, checkpoint['perception_metadata'], a.policy)
         metrics = run_epoch(model, DataLoader(test, batch_size=a.batch_size, num_workers=a.workers),
                             embeddings, a.policy, device, max_batches=a.max_batches)
+        metrics['groups'] = group_test_metrics(metrics, checkpoint.get('selected_training_demos', splits['train']))
         metrics.update(checkpoint=a.checkpoint, frame_limit=a.frame_limit, max_batches=a.max_batches,
                        evaluation='held_out_action_MSE_not_rollout_success')
         (output / 'test_results.json').write_text(json.dumps(metrics, indent=2)+'\n')
         print(json.dumps(metrics, indent=2)); test.close(); return
     train, val = dataset('train'), dataset('val')
+    # Validate cache availability for all partitions before spending GPU time.
+    # Read cache metadata/completion flags only; do not evaluate test predictions here.
+    test_preflight = dataset('test')
+    perception_metadata = dict(train.cache_metadata)
+    for partition in (val, test_preflight):
+        for task, meta in partition.cache_metadata.items():
+            if train.cache_metadata:
+                reference = next(iter(train.cache_metadata.values()))
+                for key in ['detector', 'image_transform'] + (['sam'] if a.policy == 'masks' else []):
+                    if meta[key] != reference[key]:
+                        raise ValueError(f'Perception configuration differs across partitions: {task}/{key}')
+            perception_metadata[task] = meta
+    test_preflight.close()
     sample = train[0]; train.close()
     dimensions = {'robot_state_dim': sample['robot_state'].numel(), 'action_dim': sample['action'].numel(), 'language_dim': 512}
     model = make_policy(a.policy, pretrained=not a.no_pretrained, **dimensions).to(device)
@@ -175,7 +217,7 @@ def main():
             torch.save({'model_state_dict':model.state_dict(), 'optimizer_state_dict':optimizer.state_dict(),
                         'language_embeddings':{t:e.cpu().clone() for t,e in embeddings.items()},
                         'config':cfg, 'dimensions':dimensions, 'splits':splits,
-                        'perception_metadata':train.cache_metadata, 'epoch':epoch+1, 'val_mse':best}, checkpoint_dir / 'best.pt')
+                        'perception_metadata':perception_metadata, 'selected_training_demos':train.demos, 'epoch':epoch+1, 'val_mse':best}, checkpoint_dir / 'best.pt')
         (output / 'history.json').write_text(json.dumps(history,indent=2)+'\n')
     train.close();val.close()
 

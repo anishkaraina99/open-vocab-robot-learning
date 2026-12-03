@@ -1,0 +1,28 @@
+{
+  "mode": "train",
+  "policy": "boxes",
+  "dataset_dir": "data/libero/libero_object",
+  "splits": "data/libero/smoke_splits.json",
+  "cache_dir": "data/libero/grounding_smoke",
+  "tasks": [
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket"
+  ],
+  "train_fraction": 1.0,
+  "frame_limit": 2,
+  "max_batches": null,
+  "epochs": 1,
+  "batch_size": 2,
+  "workers": 0,
+  "lr": 0.0001,
+  "seed": 42,
+  "device": "cpu",
+  "no_pretrained": false,
+  "run_name": "libero_boxes_smoke",
+  "checkpoint": null,
+  "embeddings": null,
+  "train_samples": 2,
+  "val_samples": 2,
+  "smoke_test": true,
+  "language_encoder": "openai/clip-vit-base-patch32:projected_L2_normalized",
+  "normalization": "selected_training_demonstrations_only"
+}

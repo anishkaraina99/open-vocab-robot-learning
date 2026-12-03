@@ -42,6 +42,43 @@ class BoxPromptedSAM:
                 scores[channel] = score[0]
         return masks, scores, present
 
+    @torch.inference_mode()
+    def predict_batch(self, images, boxes_batch):
+        """Use SAM's native batched image encoder and batched box prompts.
+
+        Preserve input image transforms, channel order, thresholds and FP32.
+        Images without valid detections do not run through the encoder.
+        """
+        if len(images) != len(boxes_batch):
+            raise ValueError('Image and box batch lengths differ')
+        records, indices, results = [], [], []
+        for i, (image, boxes) in enumerate(zip(images, boxes_batch)):
+            image = np.asarray(image)
+            if image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8:
+                raise ValueError('SAM requires an HWC uint8 RGB image')
+            h, w = image.shape[:2]
+            boxes, present = validate_boxes(boxes, h, w)
+            results.append((np.zeros((2, h, w), np.uint8), np.zeros(2, np.float32), present))
+            if not present.any():
+                continue
+            transform = self.predictor.transform
+            resized = transform.apply_image(np.ascontiguousarray(image))
+            device = self.predictor.model.device
+            records.append({
+                'image': torch.as_tensor(resized, device=device).permute(2, 0, 1).contiguous(),
+                'original_size': (h, w),
+                'boxes': torch.as_tensor(transform.apply_boxes(boxes[present], (h, w)),
+                                         dtype=torch.float32, device=device),
+            })
+            indices.append(i)
+        if records:
+            outputs = self.predictor.model(records, multimask_output=False)
+            for i, output in zip(indices, outputs):
+                masks, scores, present = results[i]
+                masks[present] = output['masks'][:, 0].cpu().numpy().astype(np.uint8)
+                scores[present] = output['iou_predictions'][:, 0].cpu().numpy()
+        return results
+
 
 def save_overlay(image, masks, boxes, output):
     """Original RGB beside colored mask overlay. Green=target; blue=destination."""

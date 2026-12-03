@@ -1,92 +1,79 @@
-# open-vocab-robot-learning
+# Open-vocabulary robot learning
 
-DL Robotics Project
+Compare language-conditioned behavior cloning with RGB, Grounding DINO box
+features, and Grounding DINO → SAM mask features on LIBERO-Object.
 
-## Setup
+## Models
 
-Create a Python 3.10 environment and install dependencies:
+| Policy | Inputs to the action policy |
+|---|---|
+| RGB + language | ResNet RGB features, CLIP instruction embedding, robot state |
+| DINO boxes | Baseline inputs plus normalized target/basket box coordinates and presence flags |
+| DINO → SAM masks | Baseline inputs plus features from a separate two-channel mask encoder |
 
-```bash
-conda create -n openvocab python=3.10
-conda activate openvocab
-pip install -r requirements.txt
+RGB images are not painted with boxes. Masks are encoded separately, not appended
+to the ResNet input channels. Grounding DINO, SAM, and CLIP remain frozen. The
+RGB encoder, mask encoder where present, and action head are trained.
+
+## Current status
+
+The all-demo `test_1` SAM policy completed 20 epochs. Its three single-trial
+rollouts failed; these are diagnostics, not benchmark success rates. The existing
+cache has incorrect target grounding, and its effect on control is still being
+investigated. Do not repeat full preprocessing or training with unchanged bad
+masks. **Run the perception audit next.** See [recorded evidence](docs/SAM_RESULTS.md).
+
+## Notebooks
+
+Open the notebook in regular Google Colab. Build the source upload locally:
+
+```sh
+python scripts/sam/package_source.py
 ```
 
-Install LIBERO dependencies in your main environment:
+Upload `data/transfer/sam_project_source.tar.gz` when the notebook asks for source.
+Use the current notebook and archive together. Patch ZIPs and differently named
+source bundles are no longer needed.
 
-```bash
-cd ..
-git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git
+| Notebook | Purpose |
+|---|---|
+| [Audit perception](notebooks/audit_sam_perception_colab.ipynb) | **Start here:** inspect the saved checkpoint/cache and compare candidate grounding on training frames |
+| [Prepare caches](notebooks/train_sam_colab.ipynb) | Six-frame software check and bounded sessions with verified Drive backups; no full policy training |
+| [Train with validation](notebooks/train_sam_ood_colab.ipynb) | Shared experiment 5: eight-task training, validation selection, offline ID/OOD action errors |
+| [Reproduce test_1](notebooks/train_sam_test1_three_videos_colab.ipynb) | Separate all-demo, 20-epoch diagnostic and three videos; optional training disabled by default |
+| [Evaluate rollouts](notebooks/evaluate_sam_ood_colab.ipynb) | Shared 300-episode protocol; use after reliable perception and a controlled trial |
 
-cd LIBERO
-python -m pip install -e . --no-deps
+Read the [workflow](docs/SAM_GPU_RUNBOOK.md) for setup, resumption, and the next
+experiments. Training-data caches are reused across epochs. Closed-loop rollouts
+need fresh detections/masks because the robot produces new observations.
+
+## Code map
+
+- `src/perception/`: frozen detector, SAM, cache contracts, and quality diagnostics.
+- `src/policies/`: datasets, RGB/box/mask policies, normalization, live inference.
+- `scripts/libero/`: data download, cache preparation, training, audits, evaluation.
+- `configs/ood_experiments/`: shared task splits, reference statistics, scene targets.
+- `scenes.ipynb`: scene-membership reference; not a training entry point.
+- `scripts/robomimic/`: retained PickPlaceCan baseline workflow, separate from LIBERO.
+- `results/`: recorded baseline, integration, and diagnostic evidence; see its index.
+
+The existing language baseline entry points remain `scripts/libero/train_lc.py`,
+`evaluate_lc.py`, and `evaluate_rollouts_lc.py`. Keep experiments on matching splits,
+initial states, simulator versions, and requested-target success predicates.
+
+## Local setup and checks
+
+Use Python 3.10 for the GPU experiment environment. Install `requirements-sam.txt`
+for perception/training; simulator workflows also need `requirements.txt`,
+`robomimic==0.2.0`, and the pinned LIBERO checkout configured by
+`scripts/libero/colab_runtime.py`. The notebooks perform this setup in an isolated
+Python environment and explicitly configure headless rendering.
+
+```sh
+python -m pip install -r requirements-sam.txt
+python -m pytest tests -q
 ```
 
-### Installation Notes
-
-The versions of `numba` and `llvmlite` specified in `requirements.txt` may not have prebuilt wheels available for all platforms.
-
-For Intel-based macOS systems (`x86_64`), if installation of the specified versions fails, try installing compatible older versions:
-
-```bash
-pip install numba==0.62.1 llvmlite==0.45.1
-```
-
-## Test RoboSuite
-
-python scripts/test_pickplace.py
-
-## Download LIBERO
-
-Create a separate Python environment and install LIBERO dependencies:
-
-```bash
-conda create -n libero python=3.8.13
-conda activate libero
-
-git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git
-cd LIBERO
-
-pip install -r requirements.txt
-pip install -e .
-```
-
-Download libero_object dataset:
-
-```bash
-python benchmark_scripts/download_libero_datasets.py --datasets libero_object --use-huggingface
-```
-
-## Grounded language-conditioned policies
-
-Compare three behavior-cloning policies on LIBERO-Object using shared instructions,
-demonstration splits, normalization rules, and evaluation metrics:
-
-| Policy | Inputs |
-| --- | --- |
-| RGB + language | RGB, robot state, CLIP instruction embedding |
-| DINO bounding boxes | Baseline inputs plus target/destination box features |
-| DINO + SAM masks | Baseline inputs plus encoded target/destination masks |
-
-Grounding DINO, SAM, and CLIP remain frozen. Train the RGB encoder, action head,
-and mask encoder where present. Both grounded policies retain the RGB input.
-
-Follow the [GPU runbook](docs/SAM_GPU_RUNBOOK.md) for setup, perception caching,
-training and offline evaluation. The SAM rollout evaluator is not included in this branch. Use the
-[Colab Enterprise notebook](notebooks/train_sam_google_cloud.ipynb) for interactive
-execution. Run the small integration check before full-dataset processing.
-
-Use the [PickPlaceCan SAM debugging tools](scripts/sam/README.md) for individual
-image previews and cache checks. Keep PickPlaceCan results separate from LIBERO.
-Recorded LIBERO smoke runs verify software integration only; full training and
-closed-loop simulator validation remain outstanding.
-
-## Regular Google Colab
-
-Use [the regular Colab notebook](notebooks/train_sam_colab.ipynb) at
-https://colab.research.google.com with a hosted NVIDIA GPU runtime. No Google Cloud
-project or runtime template is needed. Build the upload archive with
-`python scripts/sam/package_source.py`, upload it when prompted, and run the
-six-frame smoke test before enabling `RUN_FULL`. Mount Drive to retain results
-and best checkpoints. Datasets and perception caches remain on temporary local
-storage; recreate them after runtime deletion. GPU availability is not guaranteed.
+The simulator-dependent audit tests require the simulator packages too. CPU unit
+and mocked integration tests do not establish GPU speed or robot success. Keep
+large datasets, checkpoints, caches, and transfer archives outside Git.
