@@ -482,5 +482,19 @@
       "test": 0,
       "total": 50
     }
-  }
+  },
+  "evaluation_objects": {
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket": [
+        "bbq sauce",
+        "ketchup",
+        "alphabet soup",
+        "salad dressing"
+      ],
+    "pick_up_the_ketchup_and_place_it_in_the_basket": [
+        "bbq sauce",
+        "ketchup",
+        "alphabet soup",
+        "salad dressing"
+      ]
+    }
 }

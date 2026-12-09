@@ -18,11 +18,6 @@ from lc_model import LanguageConditionedPolicy
 from encode_text_embeddings import encode_instructions
 
 
-DATASET = (
-    "/Users/anabellafalk/cs6758/LIBERO/libero/datasets/libero_object"
-)
-
-
 def get_instruction(task_name):
     """Convert LIBERO task filename into a natural-language instruction."""
     instruction = task_name.replace("_", " ")
@@ -40,14 +35,14 @@ def main():
     parser.add_argument("--max-batches", type=int, default=None)
 
     parser.add_argument(
-        "--dataset",
+        "--dataset-dir",
         type=str,
         required=True,
         help="Path to the LIBERO object dataset."
         )
 
     parser.add_argument(
-        "--split-config",
+        "--splits",
         type=str,
         required=True,
         help="Path to the dataset split JSON."
@@ -91,9 +86,9 @@ def main():
     # 2. Paths
     # --------------------------------------------------
 
-    dataset_dir = args.dataset
+    dataset_dir = args.dataset_dir
 
-    splits_path = args.split_config
+    splits_path = args.splits
 
     if not os.path.exists(splits_path):
         raise FileNotFoundError(
@@ -116,7 +111,7 @@ def main():
         os.path.basename(splits_path)
     )[0]
 
-    run_name = f"{args.run_name}_{config_name}"
+    run_name = args.run_name
 
     checkpoint_dir = os.path.join(
         "checkpoints", run_name
