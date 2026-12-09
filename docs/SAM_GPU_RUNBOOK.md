@@ -2,17 +2,18 @@
 
 ## Choose the experiment before running
 
-1. **Audit current perception:** use `notebooks/audit_sam_perception_colab.ipynb`.
-   This is the next step. See [audit interpretation](SAM_PERCEPTION_REPAIR.md).
-2. **Prepare a validated cache:** use `notebooks/train_sam_colab.ipynb`. Its retained
-   filename is historical; the notebook now ends after cache preparation.
-3. **Train with validation:** use `notebooks/train_sam_ood_colab.ipynb` and
-   [experiment 5](SAM_OOD_RUNBOOK.md). Keep salad dressing and tomato sauce held out.
-4. **Run controlled diagnostics:** reproduce [test_1](SAM_TEST1_THREE_VIDEOS.md) only
-   when the all-demo/no-validation protocol is intended. Do not mix its checkpoint
-   with experiment 5 metrics.
-5. **Expand evaluation:** use the [300-rollout protocol](SAM_OOD_ROLLOUTS.md) only
-   after a short rollout shows sensible perception and control.
+1. **Current comparison:** use `notebooks/train_dino_boxes_colab.ipynb` and the
+   [DINO-box runbook](DINO_BOX_ABLATION.md). Train/resume the separate historical-DINO
+   ablation and run the three matched trials. Optional controls use fresh RGB training
+   and the existing SAM checkpoint. Grounding is explicitly unvalidated.
+2. **Reproduce perception diagnostics:** the [initial audit](SAM_PERCEPTION_REPAIR.md),
+   [first repair](SAM_REPAIR_WORKFLOW.md), and [ranking refinement](SAM_GROUNDING_REFINEMENT.md)
+   retain the evidence and code. The latest refinement failed; do not progress to
+   independent validation or a corrected-perception pilot.
+3. **Subsequent experiments:** [experiment 5](SAM_OOD_RUNBOOK.md), validated cache
+   preparation, and the [300-rollout suite](SAM_OOD_ROLLOUTS.md) remain separate
+   workflows. Do not mix the all-demo/no-validation test_1 results with held-out-demo
+   metrics or present the planned full suite as complete.
 
 ## Colab setup
 
@@ -43,8 +44,8 @@ The notebook kernel and the isolated `PY` subprocess are different environments.
   chunk can be lost. A snapshot without a committed manifest is ignored.
 - Keep `perception-cache-v1` as historical evidence. The current bounded cache
   runner uses tiny DINO at box/text thresholds 0.3/0.25. A different validated
-  detector requires updating its configuration/provenance path, testing that
-  change, and choosing a separate cache and backup directory. Do not edit an old
+  detector uses `--detector-config` with its recorded metadata, and requires a
+  separate cache and backup directory. Do not edit an old
   cache or swap only the live detector for a policy trained on different masks.
 - Experiment 5 saves best checkpoints and history to Drive but does not resume
   optimizer state. Inspect a saved checkpoint or start a fresh run name.
@@ -58,22 +59,19 @@ The notebook kernel and the isolated `PY` subprocess are different environments.
 
 ## Next experiments
 
-First review the training-only audit and verify reference object identities.
-A candidate detector is useful only if it improves selected boxes and masks across
-training tasks. Validate on additional training demonstrations before rebuilding
-large caches. Simulator labels score perception; they must not silently become
-policy inputs.
+Finish the running matched controls and inspect their videos before choosing the
+next experiment. The DINO-box trials currently show three failures. A failure alone
+does not identify whether grounding, representation, optimization or closed-loop
+error accumulation caused it. Keep the failed perception reports as evidence;
+removing SAM does not repair incorrect DINO boxes.
 
-Then compare RGB, RGB + box features, and RGB + mask features under the same split,
-training budget, state normalization, and evaluation protocol. `run_grounded.py`
-supports all three offline policies; the dedicated SAM rollout notebooks currently
-require mask checkpoints. A box-only closed-loop adapter still needs implementation
-and verification before claiming that ablation's robot success.
+Any renewed grounding method requires independent training-demo validation before
+new corrected-perception caches or a policy pilot. Reference masks are diagnostic
+labels, never deployable policy inputs. The repaired-pilot gate is unchanged.
 
-After controlled trials work, run all 60 scene–target pairs × five initial states,
-report ID/scene/object/combined OOD separately, rotate held-out task pairs, and run
-10/25/50/100% demonstration budgets with matched selections and seeds. These are
-planned experiments, not completed results.
+The full 60 scene-target pairs x five initial states, rotated held-out task pairs,
+and 10/25/50/100% demonstration budgets are planned experiments. Run them with
+matched splits, states and settings only when the team chooses to expand the scope.
 
 The source packager is deterministic: rebuilding unchanged files produces the
 same archive hash. Actual source changes still require a separate rollout output

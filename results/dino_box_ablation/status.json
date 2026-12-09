@@ -1,0 +1,34 @@
+{
+  "status": "preliminary_user_reported",
+  "reported_date": "2026-12-09",
+  "policy": "boxes",
+  "evidence": "User-provided screenshot of train_dino_boxes_colab.ipynb Section 6; evaluation JSON not yet imported",
+  "trials": [
+    {
+      "target_object": "alphabet soup",
+      "success": false,
+      "steps": 400
+    },
+    {
+      "target_object": "milk",
+      "success": false,
+      "steps": 400
+    },
+    {
+      "target_object": "salad dressing",
+      "success": false,
+      "steps": 400
+    }
+  ],
+  "matched_controls": {
+    "rgb": "running_or_pending",
+    "masks": "running_or_pending"
+  },
+  "evaluation_manifest_verified": false,
+  "limitations": [
+    "Three single trials, not a benchmark success rate",
+    "Notebook protocol uses an initial state seen during training",
+    "Do not merge older SAM outcomes with pending matched controls",
+    "Grounding validation remains failed"
+  ]
+}
