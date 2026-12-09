@@ -6,11 +6,12 @@ from PIL import Image
 
 class GroundingDINO:
     def __init__(self, model_id='IDEA-Research/grounding-dino-tiny', device='cpu',
-                 box_threshold=.3, text_threshold=.25):
+                 box_threshold=.3, text_threshold=.25, *, revision=None):
         from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
-        self.processor = AutoProcessor.from_pretrained(model_id)
+        kwargs = {"revision": revision} if revision else {}
+        self.processor = AutoProcessor.from_pretrained(model_id, **kwargs)
         self.model = AutoModelForZeroShotObjectDetection.from_pretrained(
-            model_id, disable_custom_kernels=True).to(device).eval().requires_grad_(False)
+            model_id, disable_custom_kernels=True, **kwargs).to(device).eval().requires_grad_(False)
         self.device = device
         self.box_threshold, self.text_threshold = box_threshold, text_threshold
         self.metadata = {'model_id': model_id, 'revision': self.model.config._commit_hash,

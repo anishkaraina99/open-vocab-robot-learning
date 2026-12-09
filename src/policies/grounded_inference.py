@@ -3,7 +3,8 @@ import numpy as np
 import torch
 from .grounded_lc_model import make_policy
 from .libero_images import IMAGE_TRANSFORM, policy_image
-from ..perception.grounding_dino import GroundingDINO, box_features
+from ..perception.grounding_dino import box_features
+from ..perception.candidate_selection import detector_from_metadata
 from ..perception.sam import BoxPromptedSAM
 from ..perception.mask_cache import sha256
 
@@ -26,7 +27,7 @@ class GroundedPolicyRunner:
             if any(m['detector'] != first['detector'] for m in configurations):
                 raise ValueError('All tasks must use the same detector configuration')
             d = first['detector']
-            self.detector = GroundingDINO(d['model_id'], device, d['box_threshold'], d['text_threshold'])
+            self.detector = detector_from_metadata(d, device)
             if self.detector.metadata != d:
                 raise ValueError('Loaded detector revision differs from training')
             if self.representation == 'masks':

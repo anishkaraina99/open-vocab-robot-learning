@@ -101,6 +101,11 @@ def install_simulator(run, root, python, env, *, libero_dir=Path('/content/LIBER
 def download_inputs(run, root, python):
     assert shutil.disk_usage(root).free > 20 * 1024**3, 'Free 20 GiB for dataset and restored caches.'
     run(python, 'scripts/libero/download_object.py')
+    download_sam(run, root)
+
+
+def download_sam(run, root):
+    """Fetch only SAM weights for diagnostics using already saved audit images."""
     checkpoint = root / "checkpoints/sam/sam_vit_b_01ec64.pth"
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     if not checkpoint.exists():

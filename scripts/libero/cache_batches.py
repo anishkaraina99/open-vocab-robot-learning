@@ -96,6 +96,7 @@ def main():
     p.add_argument('--prompts', default='configs/libero_grounding_prompts.json')
     p.add_argument('--sam-checkpoint', default='checkpoints/sam/sam_vit_b_01ec64.pth')
     p.add_argument('--device', default='cuda')
+    p.add_argument('--detector-config', help='Validated detector metadata JSON; omit for historical tiny DINO')
     p.add_argument('--batch-frames', type=int, default=100)
     p.add_argument('--max-batches', type=int, default=None, help='Optional limit on backup chunks')
     p.add_argument('--max-hours', type=float, default=3., help='Stop new inference after this session duration')
@@ -105,6 +106,7 @@ def main():
     a = p.parse_args()
     if a.batch_frames < 1 or (a.max_batches is not None and a.max_batches < 1) or a.max_hours <= 0 or a.inference_batch_size < 1:
         p.error('All work and duration limits must be positive')
+    detector_config = json.loads(Path(a.detector_config).read_text()) if a.detector_config else None
     session_started = time.monotonic()
     deadline = session_started + a.max_hours * 3600
     status = Path(a.status_file)
@@ -133,9 +135,11 @@ def main():
                 if (meta.get('image_transform') != IMAGE_TRANSFORM or
                         meta['prompts'] != prompts[task] or
                         json.loads(f.attrs['sam']) != sam_info or
-                        meta['detector'].get('model_id') != 'IDEA-Research/grounding-dino-tiny' or
-                        meta['detector'].get('box_threshold') != .3 or
-                        meta['detector'].get('text_threshold') != .25):
+                        (meta['detector'] != detector_config if detector_config else (
+                            meta['detector'].get('model_id') != 'IDEA-Research/grounding-dino-tiny' or
+                            meta['detector'].get('box_threshold') != .3 or
+                            meta['detector'].get('text_threshold') != .25 or
+                            meta['detector'].get('selector') is not None))):
                     raise ValueError('Perception configuration changed; use a separate backup directory')
         names = sorted(names)
         done, total = progress(source, cache, names)
@@ -153,7 +157,11 @@ def main():
                and not a.restore_only and time.monotonic() < deadline):
             if detector is None:
                 print('Loading frozen DINO and SAM once for this session batch.', flush=True)
-                detector = GroundingDINO('IDEA-Research/grounding-dino-tiny', a.device, .3, .25)
+                if detector_config:
+                    from src.perception.candidate_selection import detector_from_metadata
+                    detector = detector_from_metadata(detector_config, a.device)
+                else:
+                    detector = GroundingDINO('IDEA-Research/grounding-dino-tiny', a.device, .3, .25)
                 sam = BoxPromptedSAM(a.sam_checkpoint, 'vit_b', a.device)
             print(f'Backup chunk {batches+1}: {task}, {done}/{task_total} frames. '
                   f'Processing at most {a.batch_frames} new frames.', flush=True)
