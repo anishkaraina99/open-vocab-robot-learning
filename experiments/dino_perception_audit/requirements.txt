@@ -1,0 +1,11 @@
+# Install a matching torch/torchvision pair for your platform first if reusing one.
+torch>=2.2,<3
+torchvision>=0.17,<1
+transformers==4.46.3
+huggingface-hub>=0.26,<1
+numpy>=1.26,<3
+h5py>=3.14,<4
+Pillow>=10.3,<13
+# Tokenizer dependencies for the optional SigLIP crop scorer.
+sentencepiece>=0.2,<1
+protobuf>=5,<8

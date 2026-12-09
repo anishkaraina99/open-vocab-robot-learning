@@ -226,6 +226,7 @@ checkpoints/
 # Local OS files and isolated experiment environments
 .DS_Store
 .venv-sam/
+.venv-dino-audit/
 .venv-gpu/
 .libero-config/
 
