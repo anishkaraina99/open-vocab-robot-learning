@@ -1,0 +1,1227 @@
+{
+  "source_report_sha256": "42bd64a41aa6a54c91c774d6d9982783102bd4d51bd66d97491ce35b6f65bdf5",
+  "summary": {
+    "frames": 16,
+    "box_hits": 3,
+    "proposal_hits": 16,
+    "ranking_argmax_checks_passed": true,
+    "score_formula_checks_passed": true,
+    "failed_frames_with_all_correct_candidates_excluded": 0,
+    "selected_negative_margin": 7,
+    "negative_margin_failures": 6
+  },
+  "frames": [
+    {
+      "id": "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/0",
+      "hit": false,
+      "reference_width": 10,
+      "reference_height": 12,
+      "selected": {
+        "rank": 13,
+        "box": [
+          10.534152030944824,
+          52.5502815246582,
+          37.1391716003418,
+          64.91764068603516
+        ],
+        "dino_score": 0.19915010035037994,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.004786791279911995,
+        "clip_target_similarity": 0.22894532792270184,
+        "competing_label": "a robot gripper",
+        "area_fraction": 0.020082631378796068,
+        "combined_score": -0.005389270221275877,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 7,
+          "box": [
+            90.72386169433594,
+            54.57598114013672,
+            100.66984558105469,
+            66.89525604248047
+          ],
+          "dino_score": 0.3107443153858185,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.027286343276500702,
+          "clip_target_similarity": 0.2243631724268198,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.007478473490891702,
+          "combined_score": -0.027510697481227454,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/109",
+      "hit": false,
+      "reference_width": 13,
+      "reference_height": 15,
+      "selected": {
+        "rank": 13,
+        "box": [
+          10.254134178161621,
+          52.58574295043945,
+          36.98786544799805,
+          65.09004211425781
+        ],
+        "dino_score": 0.18416285514831543,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.0018975939601659775,
+        "clip_target_similarity": 0.2266389075666666,
+        "competing_label": "a robot gripper",
+        "area_fraction": 0.02040323324970461,
+        "combined_score": -0.0025096909576571157,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 10,
+          "box": [
+            28.56867790222168,
+            34.2135124206543,
+            41.83538818359375,
+            49.55027389526367
+          ],
+          "dino_score": 0.24080324172973633,
+          "source": "alphabet soup",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.026553813368082047,
+          "clip_target_similarity": 0.20342756062746048,
+          "competing_label": "orange juice",
+          "area_fraction": 0.012418723824350053,
+          "combined_score": -0.026926375082812547,
+          "selected": false
+        },
+        {
+          "rank": 54,
+          "box": [
+            29.63059425354004,
+            34.705875396728516,
+            41.181827545166016,
+            49.240596771240234
+          ],
+          "dino_score": 0.05248846486210823,
+          "source": "a can of alphabet soup",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.02875906601548195,
+          "clip_target_similarity": 0.20507734827697277,
+          "competing_label": "orange juice",
+          "area_fraction": 0.010247433924912563,
+          "combined_score": -0.029066489033229326,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/0",
+      "hit": true,
+      "reference_width": 8,
+      "reference_height": 17,
+      "selected": {
+        "rank": 29,
+        "box": [
+          76.53520965576172,
+          70.60099792480469,
+          83.90070343017578,
+          79.92066955566406
+        ],
+        "dino_score": 0.07437480986118317,
+        "source": "a bottle of barbecue sauce",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.029363777488470078,
+        "clip_target_similarity": 0.2811543010175228,
+        "competing_label": "ketchup",
+        "area_fraction": 0.004189696251017949,
+        "combined_score": 0.029238086600939538,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 4,
+          "box": [
+            76.14769744873047,
+            63.83738708496094,
+            84.20777130126953,
+            80.49949645996094
+          ],
+          "dino_score": 0.5378538370132446,
+          "source": "bbq sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.008320380002260208,
+          "clip_target_similarity": 0.28866884484887123,
+          "competing_label": "ketchup",
+          "area_fraction": 0.008196889166356414,
+          "combined_score": 0.008074473327269516,
+          "selected": false
+        },
+        {
+          "rank": 11,
+          "box": [
+            74.05965423583984,
+            61.886837005615234,
+            86.66802215576172,
+            82.55931091308594
+          ],
+          "dino_score": 0.1794387251138687,
+          "source": "a bottle of barbecue sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.013290900737047195,
+          "clip_target_similarity": 0.2823728062212467,
+          "competing_label": "ketchup",
+          "area_fraction": 0.015908578908714333,
+          "combined_score": 0.012813643369785766,
+          "selected": false
+        },
+        {
+          "rank": 29,
+          "box": [
+            76.53520965576172,
+            70.60099792480469,
+            83.90070343017578,
+            79.92066955566406
+          ],
+          "dino_score": 0.07437480986118317,
+          "source": "a bottle of barbecue sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.029363777488470078,
+          "clip_target_similarity": 0.2811543010175228,
+          "competing_label": "ketchup",
+          "area_fraction": 0.004189696251017949,
+          "combined_score": 0.029238086600939538,
+          "selected": true
+        },
+        {
+          "rank": 46,
+          "box": [
+            76.48153686523438,
+            64.09190368652344,
+            83.95535278320312,
+            80.18876647949219
+          ],
+          "dino_score": 0.0518934465944767,
+          "source": "bbq sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.016220610588788986,
+          "clip_target_similarity": 0.29329050704836845,
+          "competing_label": "ketchup",
+          "area_fraction": 0.007342833823940964,
+          "combined_score": 0.01600032557407076,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/100",
+      "hit": true,
+      "reference_width": 8,
+      "reference_height": 19,
+      "selected": {
+        "rank": 4,
+        "box": [
+          30.423259735107422,
+          27.552108764648438,
+          39.06429672241211,
+          47.05133819580078
+        ],
+        "dino_score": 0.47489285469055176,
+        "source": "bbq sauce",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.019916130229830742,
+        "clip_target_similarity": 0.28767114505171776,
+        "competing_label": "ketchup",
+        "area_fraction": 0.010284030928865207,
+        "combined_score": 0.019607609301964785,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 4,
+          "box": [
+            30.423259735107422,
+            27.552108764648438,
+            39.06429672241211,
+            47.05133819580078
+          ],
+          "dino_score": 0.47489285469055176,
+          "source": "bbq sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.019916130229830742,
+          "clip_target_similarity": 0.28767114505171776,
+          "competing_label": "ketchup",
+          "area_fraction": 0.010284030928865207,
+          "combined_score": 0.019607609301964785,
+          "selected": true
+        },
+        {
+          "rank": 50,
+          "box": [
+            30.914772033691406,
+            35.47715759277344,
+            38.59436798095703,
+            46.731773376464844
+          ],
+          "dino_score": 0.052582498639822006,
+          "source": "bbq sauce",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.009368948638439178,
+          "clip_target_similarity": 0.2818796969950199,
+          "competing_label": "ketchup",
+          "area_fraction": 0.00527532359377858,
+          "combined_score": 0.009210688930625821,
+          "selected": false
+        },
+        {
+          "rank": 53,
+          "box": [
+            30.545852661132812,
+            35.32545852661133,
+            38.914520263671875,
+            46.830135345458984
+          ],
+          "dino_score": 0.05019734054803848,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.008450571447610855,
+          "clip_target_similarity": 0.27958354726433754,
+          "competing_label": "ketchup",
+          "area_fraction": 0.005876392588596957,
+          "combined_score": 0.008274279669952946,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_butter_and_place_it_in_the_basket/demo_0/0",
+      "hit": false,
+      "reference_width": 6,
+      "reference_height": 6,
+      "selected": {
+        "rank": 32,
+        "box": [
+          11.786438941955566,
+          65.33778381347656,
+          39.238426208496094,
+          80.01921081542969
+        ],
+        "dino_score": 0.09469642490148544,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.016024041920900345,
+        "clip_target_similarity": 0.2184140384197235,
+        "competing_label": "basket",
+        "area_fraction": 0.024599264350113614,
+        "combined_score": -0.016762019851403753,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 7,
+          "box": [
+            91.0262680053711,
+            60.50566482543945,
+            98.3285140991211,
+            68.54837036132812
+          ],
+          "dino_score": 0.4556626081466675,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.0358590018004179,
+          "clip_target_similarity": 0.23042589239776134,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.0035845834401015964,
+          "combined_score": -0.03596653930362095,
+          "selected": false
+        },
+        {
+          "rank": 36,
+          "box": [
+            92.21363830566406,
+            62.718406677246094,
+            98.09437561035156,
+            67.73804473876953
+          ],
+          "dino_score": 0.08668024092912674,
+          "source": "a packaged stick of butter",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.038078028708696365,
+          "clip_target_similarity": 0.21653875336050987,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.0018017073244891435,
+          "combined_score": -0.03813207992843104,
+          "selected": false
+        },
+        {
+          "rank": 43,
+          "box": [
+            91.24980163574219,
+            60.617794036865234,
+            98.12515258789062,
+            68.26117706298828
+          ],
+          "dino_score": 0.06332387775182724,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.03362342156469822,
+          "clip_target_similarity": 0.2265271358191967,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.003207454880755023,
+          "combined_score": -0.03371964521112087,
+          "selected": false
+        },
+        {
+          "rank": 55,
+          "box": [
+            92.48141479492188,
+            62.46015930175781,
+            98.07054138183594,
+            67.52931213378906
+          ],
+          "dino_score": 0.045713871717453,
+          "source": "butter",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.04068028926849365,
+          "clip_target_similarity": 0.22213569656014442,
+          "competing_label": "orange juice",
+          "area_fraction": 0.0017292564005515487,
+          "combined_score": -0.0407321669605102,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_butter_and_place_it_in_the_basket/demo_0/126",
+      "hit": false,
+      "reference_width": 7,
+      "reference_height": 7,
+      "selected": {
+        "rank": 24,
+        "box": [
+          11.845218658447266,
+          65.4410400390625,
+          39.1654167175293,
+          79.96757507324219
+        ],
+        "dino_score": 0.10172729194164276,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.0163533017039299,
+        "clip_target_similarity": 0.21818938851356506,
+        "competing_label": "basket",
+        "area_fraction": 0.02422288905309955,
+        "combined_score": -0.017079988375522888,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 10,
+          "box": [
+            28.556842803955078,
+            40.31318664550781,
+            36.044193267822266,
+            47.016380310058594
+          ],
+          "dino_score": 0.24249643087387085,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.03034808300435543,
+          "clip_target_similarity": 0.21603048034012318,
+          "competing_label": "orange juice",
+          "area_fraction": 0.0030633032344766775,
+          "combined_score": -0.03043998210138973,
+          "selected": false
+        },
+        {
+          "rank": 14,
+          "box": [
+            28.145238876342773,
+            40.02701950073242,
+            36.28384780883789,
+            47.168155670166016
+          ],
+          "dino_score": 0.1572551131248474,
+          "source": "a packaged stick of butter",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.030687889084219933,
+          "clip_target_similarity": 0.21146224066615105,
+          "competing_label": "orange juice",
+          "area_fraction": 0.003547297034711683,
+          "combined_score": -0.030794307995261283,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/0",
+      "hit": false,
+      "reference_width": 6,
+      "reference_height": 9,
+      "selected": {
+        "rank": 49,
+        "box": [
+          91.18954467773438,
+          59.53325271606445,
+          97.50112915039062,
+          64.14900207519531
+        ],
+        "dino_score": 0.04511813819408417,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.008392976596951485,
+        "clip_target_similarity": 0.2305551264435053,
+        "competing_label": "bbq sauce",
+        "area_fraction": 0.0017781184072731548,
+        "combined_score": -0.008446320149169679,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 9,
+          "box": [
+            90.81892395019531,
+            59.500099182128906,
+            98.62556457519531,
+            67.15699005126953
+          ],
+          "dino_score": 0.18335413932800293,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.016435345634818077,
+          "clip_target_similarity": 0.2132305819541216,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.003648351765150437,
+          "combined_score": -0.01654479618777259,
+          "selected": false
+        },
+        {
+          "rank": 14,
+          "box": [
+            90.76126098632812,
+            59.49900817871094,
+            99.28135681152344,
+            69.56437683105469
+          ],
+          "dino_score": 0.1428862363100052,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.013905532658100128,
+          "clip_target_similarity": 0.2166298869997263,
+          "competing_label": "ketchup",
+          "area_fraction": 0.005234247157829941,
+          "combined_score": -0.014062560072835026,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/112",
+      "hit": true,
+      "reference_width": 8,
+      "reference_height": 7,
+      "selected": {
+        "rank": 28,
+        "box": [
+          39.352046966552734,
+          32.82300567626953,
+          48.33501052856445,
+          40.589996337890625
+        ],
+        "dino_score": 0.08020862191915512,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.011068155989050865,
+        "clip_target_similarity": 0.22490700148046017,
+        "competing_label": "several grocery packages together",
+        "area_fraction": 0.004258459112538304,
+        "combined_score": -0.011195909762427014,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 28,
+          "box": [
+            39.352046966552734,
+            32.82300567626953,
+            48.33501052856445,
+            40.589996337890625
+          ],
+          "dino_score": 0.08020862191915512,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.011068155989050865,
+          "clip_target_similarity": 0.22490700148046017,
+          "competing_label": "several grocery packages together",
+          "area_fraction": 0.004258459112538304,
+          "combined_score": -0.011195909762427014,
+          "selected": true
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/0",
+      "hit": false,
+      "reference_width": 7,
+      "reference_height": 9,
+      "selected": {
+        "rank": 31,
+        "box": [
+          8.858968734741211,
+          50.45508575439453,
+          38.32655334472656,
+          70.0559310913086
+        ],
+        "dino_score": 0.10371159017086029,
+        "source": "a package of cream cheese",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": -0.0006064046174287796,
+        "clip_target_similarity": 0.23612326942384243,
+        "competing_label": "a robot gripper",
+        "area_fraction": 0.03525326955522168,
+        "combined_score": -0.0016640027040854299,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 5,
+          "box": [
+            75.64519500732422,
+            73.62632751464844,
+            82.97281646728516,
+            83.1754150390625
+          ],
+          "dino_score": 0.47816428542137146,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.0038596857339143753,
+          "clip_target_similarity": 0.22980511747300625,
+          "competing_label": "milk",
+          "area_fraction": 0.004270757975277206,
+          "combined_score": -0.003987808473172692,
+          "selected": false
+        },
+        {
+          "rank": 16,
+          "box": [
+            75.25592041015625,
+            73.20726776123047,
+            83.12031555175781,
+            83.31932830810547
+          ],
+          "dino_score": 0.1746567338705063,
+          "source": "a package of cream cheese",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.00486026331782341,
+          "clip_target_similarity": 0.2292112372815609,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.004853835439234899,
+          "combined_score": -0.005005878381000457,
+          "selected": false
+        },
+        {
+          "rank": 44,
+          "box": [
+            75.98866271972656,
+            73.84378814697266,
+            82.75544738769531,
+            82.9762954711914
+          ],
+          "dino_score": 0.07432353496551514,
+          "source": "cream cheese",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.006890164688229561,
+          "clip_target_similarity": 0.22772851772606373,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.0037718329188010102,
+          "combined_score": -0.007003319675793591,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/104",
+      "hit": false,
+      "reference_width": 8,
+      "reference_height": 7,
+      "selected": {
+        "rank": 52,
+        "box": [
+          16.439228057861328,
+          24.463289260864258,
+          25.20787811279297,
+          28.04194450378418
+        ],
+        "dino_score": 0.04461764544248581,
+        "source": "packaged food",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.006930036470293999,
+        "clip_target_similarity": 0.25266523100435734,
+        "competing_label": "a robot gripper",
+        "area_fraction": 0.0019152817073004869,
+        "combined_score": 0.0068725780190749845,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 45,
+          "box": [
+            30.848840713500977,
+            41.7684440612793,
+            39.29771041870117,
+            48.72920608520508
+          ],
+          "dino_score": 0.056802913546562195,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.01793653890490532,
+          "clip_target_similarity": 0.22671980410814285,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.003589512413882723,
+          "combined_score": -0.018044224277321802,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/0",
+      "hit": false,
+      "reference_width": 9,
+      "reference_height": 19,
+      "selected": {
+        "rank": 39,
+        "box": [
+          71.14923858642578,
+          53.728675842285156,
+          77.6699447631836,
+          61.35646057128906
+        ],
+        "dino_score": 0.059848710894584656,
+        "source": "a bottle of ketchup",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.006252555176615715,
+        "clip_target_similarity": 0.2447989135980606,
+        "competing_label": "bbq sauce",
+        "area_fraction": 0.003035799743493328,
+        "combined_score": 0.006161481184310915,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 2,
+          "box": [
+            90.67218780517578,
+            45.98406219482422,
+            100.36717987060547,
+            65.38922119140625
+          ],
+          "dino_score": 0.4404088258743286,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.015658682212233543,
+          "clip_target_similarity": 0.26262509636580944,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.011482718658463398,
+          "combined_score": -0.016003163771987447,
+          "selected": false
+        },
+        {
+          "rank": 10,
+          "box": [
+            91.15501403808594,
+            51.74990463256836,
+            99.83953857421875,
+            65.05587768554688
+          ],
+          "dino_score": 0.17342692613601685,
+          "source": "a bottle of ketchup",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.003683127462863922,
+          "clip_target_similarity": 0.2735954038798809,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.007052981534162228,
+          "combined_score": -0.0038947169088887888,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/185",
+      "hit": false,
+      "reference_width": 10,
+      "reference_height": 6,
+      "selected": {
+        "rank": 40,
+        "box": [
+          71.20281982421875,
+          50.41844177246094,
+          77.87905883789062,
+          60.72711944580078
+        ],
+        "dino_score": 0.05982353910803795,
+        "source": "a bottle of ketchup",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.004342047497630119,
+        "clip_target_similarity": 0.2446712888777256,
+        "competing_label": "bbq sauce",
+        "area_fraction": 0.004200634525275859,
+        "combined_score": 0.004216028461871844,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 10,
+          "box": [
+            59.550655364990234,
+            32.29841232299805,
+            70.33138275146484,
+            39.13400650024414
+          ],
+          "dino_score": 0.1662604659795761,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.016267072409391403,
+          "clip_target_similarity": 0.240558922290802,
+          "competing_label": "bbq sauce",
+          "area_fraction": 0.004497844076505331,
+          "combined_score": -0.01640200773168656,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_milk_and_place_it_in_the_basket/demo_0/0",
+      "hit": false,
+      "reference_width": 9,
+      "reference_height": 18,
+      "selected": {
+        "rank": 28,
+        "box": [
+          72.0765609741211,
+          69.96598815917969,
+          85.24382781982422,
+          85.81414794921875
+        ],
+        "dino_score": 0.10253043472766876,
+        "source": "a carton of milk",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.00618220679461956,
+        "clip_target_similarity": 0.23211667500436306,
+        "competing_label": "a robot gripper",
+        "area_fraction": 0.012736630186083175,
+        "combined_score": 0.005800107889037065,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 2,
+          "box": [
+            90.70657348632812,
+            49.50419998168945,
+            100.26631164550781,
+            67.87327575683594
+          ],
+          "dino_score": 0.5298659801483154,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.02726055309176445,
+          "clip_target_similarity": 0.22089226357638836,
+          "competing_label": "ketchup",
+          "area_fraction": 0.010717990395296084,
+          "combined_score": -0.027582092803623334,
+          "selected": false
+        },
+        {
+          "rank": 23,
+          "box": [
+            91.77688598632812,
+            55.96052551269531,
+            99.72882080078125,
+            67.23307037353516
+          ],
+          "dino_score": 0.11999601125717163,
+          "source": "a carton of milk",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.0232244823127985,
+          "clip_target_similarity": 0.227310698479414,
+          "competing_label": "ketchup",
+          "area_fraction": 0.0054711024124998175,
+          "combined_score": -0.023388615385173495,
+          "selected": false
+        },
+        {
+          "rank": 38,
+          "box": [
+            92.80516815185547,
+            51.14862823486328,
+            99.38634490966797,
+            66.44410705566406
+          ],
+          "dino_score": 0.0810534805059433,
+          "source": "a carton of milk",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.02048318460583687,
+          "clip_target_similarity": 0.2293601594865322,
+          "competing_label": "orange juice",
+          "area_fraction": 0.0061439361398356596,
+          "combined_score": -0.02066750269003194,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_milk_and_place_it_in_the_basket/demo_0/112",
+      "hit": false,
+      "reference_width": 13,
+      "reference_height": 20,
+      "selected": {
+        "rank": 47,
+        "box": [
+          71.46649932861328,
+          69.24038696289062,
+          86.2139663696289,
+          87.26295471191406
+        ],
+        "dino_score": 0.07170388102531433,
+        "source": "a carton of milk",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.0007918849587440491,
+        "clip_target_similarity": 0.22426054999232292,
+        "competing_label": "a wooden tabletop",
+        "area_fraction": 0.016222364738354145,
+        "combined_score": 0.00030521401659342476,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 8,
+          "box": [
+            28.5748348236084,
+            33.02412414550781,
+            41.869354248046875,
+            53.087562561035156
+          ],
+          "dino_score": 0.34028202295303345,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.014277501031756401,
+          "clip_target_similarity": 0.23232882097363472,
+          "competing_label": "ketchup",
+          "area_fraction": 0.01628013743507406,
+          "combined_score": -0.014765905154808624,
+          "selected": false
+        },
+        {
+          "rank": 17,
+          "box": [
+            25.79425048828125,
+            30.877389907836914,
+            45.242576599121094,
+            54.80302429199219
+          ],
+          "dino_score": 0.15140943229198456,
+          "source": "a carton of milk",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.027745302766561508,
+          "clip_target_similarity": 0.20614661276340485,
+          "competing_label": "a robot arm",
+          "area_fraction": 0.028400484613755772,
+          "combined_score": -0.028597317304974182,
+          "selected": false
+        },
+        {
+          "rank": 32,
+          "box": [
+            30.64514923095703,
+            34.785335540771484,
+            39.79267120361328,
+            51.80843734741211
+          ],
+          "dino_score": 0.09515630453824997,
+          "source": "a carton of milk",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.016325125470757484,
+          "clip_target_similarity": 0.23451901227235794,
+          "competing_label": "ketchup",
+          "area_fraction": 0.0095043455700079,
+          "combined_score": -0.01661025583785772,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/0",
+      "hit": false,
+      "reference_width": 9,
+      "reference_height": 20,
+      "selected": {
+        "rank": 14,
+        "box": [
+          75.36318969726562,
+          62.62602996826172,
+          83.58525085449219,
+          70.31148529052734
+        ],
+        "dino_score": 0.19066207110881805,
+        "source": "orange juice",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.017938282340765,
+        "clip_target_similarity": 0.2482583411037922,
+        "competing_label": "bbq sauce",
+        "area_fraction": 0.0038568288379394744,
+        "combined_score": 0.017822577475626815,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 3,
+          "box": [
+            74.09943389892578,
+            61.223995208740234,
+            84.30660247802734,
+            81.98031616210938
+          ],
+          "dino_score": 0.4140837490558624,
+          "source": "a carton of orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.013178110122680664,
+          "clip_target_similarity": 0.25946972891688347,
+          "competing_label": "several grocery packages together",
+          "area_fraction": 0.012931107608213921,
+          "combined_score": 0.012790176894434246,
+          "selected": false
+        },
+        {
+          "rank": 5,
+          "box": [
+            74.7210464477539,
+            62.10442352294922,
+            83.8244400024414,
+            81.48285675048828
+          ],
+          "dino_score": 0.3280985951423645,
+          "source": "orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.009620219469070435,
+          "clip_target_similarity": 0.26107191294431686,
+          "competing_label": "several grocery packages together",
+          "area_fraction": 0.010767181649384838,
+          "combined_score": 0.00929720401958889,
+          "selected": false
+        },
+        {
+          "rank": 22,
+          "box": [
+            72.34721374511719,
+            60.50086212158203,
+            86.46849060058594,
+            83.58612823486328
+          ],
+          "dino_score": 0.13999967277050018,
+          "source": "orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.00434025377035141,
+          "clip_target_similarity": 0.2496919222176075,
+          "competing_label": "several grocery packages together",
+          "area_fraction": 0.019897060184803195,
+          "combined_score": 0.003743341964807314,
+          "selected": false
+        },
+        {
+          "rank": 57,
+          "box": [
+            75.06301879882812,
+            62.493133544921875,
+            83.47357177734375,
+            81.11471557617188
+          ],
+          "dino_score": 0.06691258400678635,
+          "source": "orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": 0.014675643295049667,
+          "clip_target_similarity": 0.2594231888651848,
+          "competing_label": "several grocery packages together",
+          "area_fraction": 0.009559192029882979,
+          "combined_score": 0.014388867534153178,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/98",
+      "hit": false,
+      "reference_width": 12,
+      "reference_height": 19,
+      "selected": {
+        "rank": 37,
+        "box": [
+          28.035991668701172,
+          40.5981559753418,
+          37.88259506225586,
+          47.68882369995117
+        ],
+        "dino_score": 0.09662074595689774,
+        "source": "orange juice",
+        "excluded": false,
+        "exclusion_reason": null,
+        "clip_margin": 0.00868978537619114,
+        "clip_target_similarity": 0.24351218901574612,
+        "competing_label": "several grocery packages together",
+        "area_fraction": 0.0042614131396305766,
+        "combined_score": 0.008561942982002222,
+        "selected": true
+      },
+      "correct_candidates": [
+        {
+          "rank": 8,
+          "box": [
+            27.52964210510254,
+            35.31805419921875,
+            38.64113235473633,
+            54.532249450683594
+          ],
+          "dino_score": 0.30804556608200073,
+          "source": "orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.0103909932076931,
+          "clip_target_similarity": 0.2461392767727375,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.013030904735791715,
+          "combined_score": -0.010781920349766851,
+          "selected": false
+        },
+        {
+          "rank": 9,
+          "box": [
+            27.377099990844727,
+            35.34351348876953,
+            39.840492248535156,
+            54.6806640625
+          ],
+          "dino_score": 0.3020528554916382,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.005129236727952957,
+          "clip_target_similarity": 0.24770861491560936,
+          "competing_label": "a robot arm",
+          "area_fraction": 0.014709868942042625,
+          "combined_score": -0.005570532796214236,
+          "selected": false
+        },
+        {
+          "rank": 14,
+          "box": [
+            24.97979736328125,
+            33.38296127319336,
+            42.31505584716797,
+            56.355770111083984
+          ],
+          "dino_score": 0.18767380714416504,
+          "source": "a carton of orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.013978123664855957,
+          "clip_target_similarity": 0.2367752566933632,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.024306614947860794,
+          "combined_score": -0.01470732211329178,
+          "selected": false
+        },
+        {
+          "rank": 49,
+          "box": [
+            28.154600143432617,
+            40.11777877807617,
+            39.2790641784668,
+            54.36515426635742
+          ],
+          "dino_score": 0.08363790810108185,
+          "source": "packaged food",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.007442845031619072,
+          "clip_target_similarity": 0.22757932730019093,
+          "competing_label": "a robot gripper",
+          "area_fraction": 0.009673731458313739,
+          "combined_score": -0.007733056975368484,
+          "selected": false
+        },
+        {
+          "rank": 57,
+          "box": [
+            28.66971206665039,
+            41.11178207397461,
+            38.24738693237305,
+            53.9803581237793
+          ],
+          "dino_score": 0.06755434721708298,
+          "source": "a carton of orange juice",
+          "excluded": false,
+          "exclusion_reason": null,
+          "clip_margin": -0.009399427101016045,
+          "clip_target_similarity": 0.22335085459053516,
+          "competing_label": "a robot arm",
+          "area_fraction": 0.007522646325064386,
+          "combined_score": -0.009625106490767976,
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "note": "Retrospective diagnosis only. Reference IoUs identify good proposals for reporting, never production selection. New SAM-assisted GPU results pending."
+}

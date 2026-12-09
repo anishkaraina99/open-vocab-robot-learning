@@ -123,6 +123,7 @@ def main():
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--no-pretrained', action='store_true')
     p.add_argument('--run-name', default='libero_sam')
+    p.add_argument('--output-root', default='.', help='Parent of results/ and checkpoints/; may be a persistent Drive folder')
     p.add_argument('--checkpoint')
     p.add_argument('--embeddings', help='Optional precomputed task->CLIP tensor dictionary (.pt)')
     a = p.parse_args()
@@ -130,8 +131,8 @@ def main():
         p.error('epochs/batch-size/max-batches must be positive')
     random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
     device = torch.device(a.device)
-    output = Path('results') / a.run_name; output.mkdir(parents=True, exist_ok=True)
-    checkpoint_dir = Path('checkpoints') / a.run_name
+    output = Path(a.output_root) / 'results' / a.run_name; output.mkdir(parents=True, exist_ok=True)
+    checkpoint_dir = Path(a.output_root) / 'checkpoints' / a.run_name
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     splits = json.loads(Path(a.splits).read_text())
     # Split manifest itself must not leak demonstrations across partitions.

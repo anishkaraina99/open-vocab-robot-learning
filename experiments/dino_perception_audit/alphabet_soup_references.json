@@ -1,0 +1,134 @@
+{
+  "dba2e330af8b2eb4a57f17ef0be0ad8837b6adc6aaf5a81b33b0a06695ac3ee4": {
+    "alphabet soup": {
+      "box_xyxy": [
+        90,
+        55,
+        101,
+        67
+      ],
+      "frame": "demo_3-0",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1."
+    },
+    "basket": {
+      "box_xyxy": [
+        8,
+        52,
+        39,
+        82
+      ],
+      "frame": "demo_3-0",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image."
+    }
+  },
+  "82499df60e01905de8e84f14c7804cf195c84201008a06716438f1e094f0c8e9": {
+    "alphabet soup": {
+      "box_xyxy": [
+        27,
+        61,
+        38,
+        73
+      ],
+      "frame": "demo_3-0",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    },
+    "basket": {
+      "box_xyxy": [
+        89,
+        46,
+        120,
+        76
+      ],
+      "frame": "demo_3-0",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    }
+  },
+  "5489a3fd427615af725dea41a6cb0c205169e8c4dd2019908fe8a6248a01c84e": {
+    "alphabet soup": {
+      "box_xyxy": [
+        27,
+        34,
+        41,
+        50
+      ],
+      "frame": "demo_3-109",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1."
+    },
+    "basket": {
+      "box_xyxy": [
+        8,
+        52,
+        39,
+        82
+      ],
+      "frame": "demo_3-109",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image."
+    }
+  },
+  "ec08a64d38746dc36fa9d789c5123722e94937930b9ee5ab0058c63c0cc6d182": {
+    "alphabet soup": {
+      "box_xyxy": [
+        87,
+        78,
+        101,
+        94
+      ],
+      "frame": "demo_3-109",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    },
+    "basket": {
+      "box_xyxy": [
+        89,
+        46,
+        120,
+        76
+      ],
+      "frame": "demo_3-109",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    }
+  },
+  "246c314d5bee86959922bb296645b307e26af23bbca3b6cf28cc913e9384d461": {
+    "alphabet soup": {
+      "box_xyxy": [
+        90,
+        55,
+        101,
+        67
+      ],
+      "frame": "demo_1-0",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1."
+    },
+    "basket": {
+      "box_xyxy": [
+        8,
+        52,
+        39,
+        82
+      ],
+      "frame": "demo_1-0",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image."
+    }
+  },
+  "1a3b31d2088d2f36aed8baa0cc3ede59d1d851398f44bff0a5feede43a80b411": {
+    "alphabet soup": {
+      "box_xyxy": [
+        27,
+        61,
+        38,
+        73
+      ],
+      "frame": "demo_1-0",
+      "basis": "Hand-drawn on this exact corrected RGB image. Identity cross-checked against Zuzi\u2019s two matching-frame accepted proposals or by the same blue can position in demo_1. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    },
+    "basket": {
+      "box_xyxy": [
+        89,
+        46,
+        120,
+        76
+      ],
+      "frame": "demo_1-0",
+      "basis": "Hand-drawn on the visible basket in this exact corrected RGB image. Transformed to stored orientation by the exact 180\u00b0 RGB transform."
+    }
+  }
+}

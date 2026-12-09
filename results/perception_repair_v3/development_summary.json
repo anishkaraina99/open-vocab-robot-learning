@@ -1,0 +1,808 @@
+{
+  "stage": "development",
+  "completed": true,
+  "manifest": {
+    "plan_sha256": "47655c759550259b4195fdab815427250c1b88a9f8c851e00ffb0ebffb04d02b",
+    "frozen_sha256": null,
+    "sample_ids": [
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/0",
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/109",
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/100",
+      "pick_up_the_butter_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_butter_and_place_it_in_the_basket/demo_0/126",
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/0",
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/112",
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/104",
+      "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/185",
+      "pick_up_the_milk_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_milk_and_place_it_in_the_basket/demo_0/112",
+      "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/0",
+      "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/98"
+    ]
+  },
+  "candidate_methods": [
+    "sam_masked_clip_v3"
+  ],
+  "comparison": {
+    "clip_candidate": {
+      "all": {
+        "target": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 2,
+          "box_hit_rate": 0.125,
+          "proposal_hits": 13,
+          "proposal_recall": 0.8125,
+          "mean_mask_iou": 0.1572391817606649
+        },
+        "basket": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 16,
+          "box_hit_rate": 1,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9700031511243723
+        }
+      },
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.07596899224806201
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9626349649452118
+        }
+      },
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.49612403100775193
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9688497240462866
+        }
+      },
+      "pick_up_the_butter_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0016420361247947454
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9734059766261187
+        }
+      },
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 0,
+          "proposal_recall": 0,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9553001277139208
+        }
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 1,
+          "proposal_recall": 0.5,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9760705289672544
+        }
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.023809523809523808
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9652918350682412
+        }
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9814814814814815
+        }
+      },
+      "pick_up_the_orange_juice_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.6603688708951867
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9769905701464636
+        }
+      }
+    },
+    "oracle_box_sam": {
+      "all": {
+        "target": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 16,
+          "box_hit_rate": 1,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9384909238706856
+        },
+        "basket": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 16,
+          "box_hit_rate": 1,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9700884738483151
+        }
+      },
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9432299947005829
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9626349649452118
+        }
+      },
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9544573643410852
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9682135917307648
+        }
+      },
+      "pick_up_the_butter_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9210526315789473
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9760017351141957
+        }
+      },
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9099208764455264
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9553001277139208
+        }
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9326923076923077
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9760705289672544
+        }
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9685072142064373
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9659256434568715
+        }
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.944568333864288
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9802043422733078
+        }
+      },
+      "pick_up_the_orange_juice_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9334986681363093
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9763568565849934
+        }
+      }
+    },
+    "sam_masked_clip_v3": {
+      "all": {
+        "target": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 6,
+          "box_hit_rate": 0.375,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.3881315589920683
+        },
+        "basket": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 16,
+          "box_hit_rate": 1,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9700031511243723
+        }
+      },
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9626349649452118
+        }
+      },
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.453125
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9688497240462866
+        }
+      },
+      "pick_up_the_butter_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9734059766261187
+        }
+      },
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.5
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9553001277139208
+        }
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.5
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9760705289672544
+        }
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9652918350682412
+        }
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.7836526181353767
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9814814814814815
+        }
+      },
+      "pick_up_the_orange_juice_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.8682748538011695
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9769905701464636
+        }
+      }
+    },
+    "square_expanded_pool": {
+      "all": {
+        "target": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 3,
+          "box_hit_rate": 0.1875,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.24415344992720617
+        },
+        "basket": {
+          "frames": 16,
+          "scorable": 16,
+          "box_hits": 16,
+          "box_hit_rate": 1,
+          "proposal_hits": 16,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9700031511243723
+        }
+      },
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9626349649452118
+        }
+      },
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.7993155203694541
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9688497240462866
+        }
+      },
+      "pick_up_the_butter_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9734059766261187
+        }
+      },
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 1,
+          "box_hit_rate": 0.5,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.8103448275862069
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9553001277139208
+        }
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9760705289672544
+        }
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9652918350682412
+        }
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.0
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9814814814814815
+        }
+      },
+      "pick_up_the_orange_juice_and_place_it_in_the_basket": {
+        "target": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 0,
+          "box_hit_rate": 0,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.3435672514619883
+        },
+        "basket": {
+          "frames": 2,
+          "scorable": 2,
+          "box_hits": 2,
+          "box_hit_rate": 1,
+          "proposal_hits": 2,
+          "proposal_recall": 1,
+          "mean_mask_iou": 0.9769905701464636
+        }
+      }
+    }
+  },
+  "selection_changes": {
+    "repaired": [
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_milk_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_milk_and_place_it_in_the_basket/demo_0/112",
+      "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/98"
+    ],
+    "regressed": [
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/100"
+    ],
+    "still_failed": [
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/0",
+      "pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_3/109",
+      "pick_up_the_butter_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_butter_and_place_it_in_the_basket/demo_0/126",
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/0",
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket/demo_0/104",
+      "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_ketchup_and_place_it_in_the_basket/demo_0/185",
+      "pick_up_the_orange_juice_and_place_it_in_the_basket/demo_2/0"
+    ],
+    "still_correct": [
+      "pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_0/0",
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_2/112"
+    ]
+  },
+  "gates": {
+    "sam_masked_clip_v3": {
+      "eligible_for_pilot": false,
+      "failures": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_butter_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_ketchup_and_place_it_in_the_basket: grounding below predeclared pilot thresholds",
+        "pick_up_the_orange_juice_and_place_it_in_the_basket: grounding below predeclared pilot thresholds"
+      ],
+      "thresholds": {
+        "min_scorable_fraction": 0.5,
+        "min_box_hit_rate": 0.75,
+        "min_mean_mask_iou": 0.5
+      },
+      "note": "Engineering screening thresholds, not proof of task success. Visual review is also required."
+    }
+  },
+  "source_report_sha256": "95f6d57f883aefb1239e88faf0f3d0eb708eff4d225bb72872c13c7dd57eb595",
+  "scope": "16 previously inspected training frames; perception development, not rollout success",
+  "independent_validation_run": false
+}

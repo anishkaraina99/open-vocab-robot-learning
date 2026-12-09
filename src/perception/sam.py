@@ -43,6 +43,30 @@ class BoxPromptedSAM:
         return masks, scores, present
 
     @torch.inference_mode()
+    def predict_many(self, image, alternatives):
+        """Score alternative box sets with one image encoding; prompts remain separate."""
+        image = np.asarray(image)
+        if image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8:
+            raise ValueError('SAM requires an HWC uint8 RGB image')
+        h, w = image.shape[:2]
+        validated = [validate_boxes(boxes, h, w) for boxes in alternatives]
+        if any(present.any() for _, present in validated):
+            self.predictor.set_image(np.ascontiguousarray(image))
+        results = []
+        decoded = {}
+        for boxes, present in validated:
+            masks = np.zeros((2, h, w), np.uint8)
+            scores = np.zeros(2, np.float32)
+            for channel in np.flatnonzero(present):
+                key = tuple(boxes[channel])
+                if key not in decoded:
+                    mask, score, _ = self.predictor.predict(box=boxes[channel], multimask_output=False)
+                    decoded[key] = (mask[0].copy(), float(score[0]))
+                masks[channel], scores[channel] = decoded[key]
+            results.append((masks, scores, present))
+        return results
+
+    @torch.inference_mode()
     def predict_batch(self, images, boxes_batch):
         """Use SAM's native batched image encoder and batched box prompts.
 

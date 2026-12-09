@@ -1,0 +1,33 @@
+{
+  "protocol": {
+    "model": "google/siglip-base-patch16-224",
+    "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+    "candidate_threshold": 0.05,
+    "max_candidates": 12,
+    "crop_padding": 0.15,
+    "unmirror": true,
+    "negatives": [
+      "a wicker basket",
+      "a robot arm",
+      "a tabletop",
+      "an empty floor",
+      "unidentifiable clutter"
+    ],
+    "rules": [
+      "target_similarity",
+      "generic_contrast",
+      "rank_fusion"
+    ],
+    "target_template": "a photo of the {}",
+    "negative_template": "a photo of {}"
+  },
+  "chosen_rule": "target_similarity",
+  "development_pair_counts": {
+    "target_similarity": 7,
+    "generic_contrast": 5,
+    "rank_fusion": 3
+  },
+  "development_baseline_pairs": 0,
+  "observed_frames": 12,
+  "scope": "Historical rule used for the recorded-motion tracking diagnostic. Earlier development included alphabet soup before it became a held-out task."
+}

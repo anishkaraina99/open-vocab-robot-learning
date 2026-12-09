@@ -95,15 +95,15 @@ def test_train_and_evaluate_shared_pipeline(fixture, representation):
     torch.save({task:torch.ones(512)/np.sqrt(512)},embeddings)
     script = Path(__file__).resolve().parents[1]/'scripts/libero/run_grounded.py'
     base = [sys.executable,str(script),'--dataset-dir',str(root),'--splits',str(splits),
-            '--cache-dir',str(cache),'--batch-size','2','--device','cpu','--run-name',representation]
+            '--cache-dir',str(cache),'--batch-size','2','--device','cpu','--run-name',representation,'--output-root',str(root/'persistent')]
     result = subprocess.run(base+['--policy',representation,'--epochs','1','--no-pretrained','--embeddings',str(embeddings)],
                             cwd=root,capture_output=True,text=True,timeout=120)
     assert result.returncode == 0,result.stdout+result.stderr
-    checkpoint = root/f'checkpoints/{representation}/best.pt'
+    checkpoint = root/f'persistent/checkpoints/{representation}/best.pt'
     result = subprocess.run(base+['--mode','evaluate','--checkpoint',str(checkpoint)],
                             cwd=root,capture_output=True,text=True,timeout=120)
     assert result.returncode == 0,result.stdout+result.stderr
-    report = json.loads((root/f'results/{representation}/test_results.json').read_text())
+    report = json.loads((root/f'persistent/results/{representation}/test_results.json').read_text())
     assert report['samples'] == 2 and np.isfinite(report['mse'])
 
 

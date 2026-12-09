@@ -226,5 +226,12 @@ checkpoints/
 # Local OS files and isolated experiment environments
 .DS_Store
 .venv-sam/
+.venv-dino-audit/
 .venv-gpu/
 .libero-config/
+
+# Generated visual reports and new rollout media; retain small JSON evidence.
+# Already tracked baseline artifacts remain tracked.
+/results/**/*.html
+/results/**/*.mp4
+/results/**/*.partial

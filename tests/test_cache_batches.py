@@ -233,3 +233,29 @@ def test_timed_session_backs_up_partial_chunk_and_reuses_models(tmp_path, monkey
     runner.main()
     assert json.loads(status.read_text())['complete']
     assert len(list((backup/'session_reports').glob('*.json'))) == 2
+
+
+def test_custom_detector_metadata_survives_restore_and_rejects_selector_change(tmp_path,monkeypatch):
+    from scripts.libero import cache_batches as runner
+    from src.perception import candidate_selection
+    dataset=tmp_path/'dataset';dataset.mkdir();source_file(dataset/'task_demo.hdf5')
+    split=tmp_path/'split.json';split.write_text(json.dumps({'train':['task/demo_0'],'val':['task/demo_1'],'test':[]}))
+    prompts=tmp_path/'prompts.json';prompts.write_text(json.dumps({'task':['object','basket']}))
+    weights=tmp_path/'sam.pth';weights.write_bytes(b'weights')
+    meta={'model_id':'candidate','revision':'rev','box_threshold':.3,'text_threshold':.25,
+          'selection':'clip_contrast_crop_v1','selector':{'clip_revision':'clip1'}}
+    config=tmp_path/'detector.json';config.write_text(json.dumps(meta))
+    detector=Detector();detector.metadata=meta
+    monkeypatch.setattr(candidate_selection,'detector_from_metadata',lambda metadata,device:detector)
+    monkeypatch.setattr(runner,'BoxPromptedSAM',lambda *args:SAM())
+    status=tmp_path/'status.json'
+    args=['cache','--detector-config',str(config),'--dataset-dir',str(dataset),'--splits',str(split),
+          '--prompts',str(prompts),'--sam-checkpoint',str(weights),'--cache-dir',str(tmp_path/'cache'),
+          '--backup-dir',str(tmp_path/'drive'),'--status-file',str(status),'--device','cpu']
+    monkeypatch.setattr('sys.argv',args);runner.main()
+    assert json.loads(status.read_text())['complete']
+    monkeypatch.setattr('sys.argv',args+['--restore-only']);runner.main()
+    assert json.loads(status.read_text())['complete']
+    config.write_text(json.dumps(dict(meta,selector={'clip_revision':'changed'})))
+    with pytest.raises(ValueError,match='configuration changed'):runner.main()
+    assert not status.exists()

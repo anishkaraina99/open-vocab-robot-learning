@@ -25,6 +25,44 @@ checkpoints, videos, and logs are stored in Drive under
 `sam-experiments/test1/sam_test1_all8_20epochs_seed42/`; they are not in Git or the
 source archive. Preserve them when creating corrected experiments.
 
+## Grounding development experiments
+
+The expanded DINO pool contained a sufficiently overlapping target proposal in
+16/16 inspected training frames, but selected it in only 3/16 (mask IoU 0.244).
+SAM-masked CLIP v3 improved this to 6/16 (mask IoU 0.388), repairing four selections
+and regressing one. Only milk passed the per-task screen. Independent validation
+and the repaired-policy pilot remain blocked. Oracle boxes gave mean SAM mask
+IoU 0.938 on the same sample; oracle box accuracy is perfect by construction.
+
+See [v3 development summary](../results/perception_repair_v3/development_summary.json),
+the [earlier ranking diagnosis](../results/perception_repair_v3/ranking_diagnosis.json),
+and [first-repair analysis](../results/perception_repair_v2/analysis/analysis.json).
+These measure perception, not action-policy or robot success.
+
+## DINO-box ablation: preliminary results, December 9
+
+The user-provided notebook screenshot shows the following completed box-policy
+trials. This is a transcription of displayed results, not an imported evaluation
+manifest or a claim that the full comparison has finished.
+
+| Requested target | Displayed success | Steps |
+|---|---|---:|
+| Alphabet soup | False | 400 |
+| Milk | False | 400 |
+| Salad dressing | False | 400 |
+
+The intended protocol matches test_1: all 400 demonstrations from eight tasks,
+20 epochs, no validation selection, alphabet-soup demo_1 initial state, native-128
+rendering and horizon 400. The initial state was seen in training. Full manifest
+verification remains pending until the Colab JSON results are imported.
+
+The matched RGB and existing-SAM control cells are still running. Their new results
+remain **pending**; do not fill their table entries with older, differently rendered
+trials. Keep the earlier SAM failures above separate. The three DINO-box failures
+do not establish a general success rate or identify a single cause of failure.
+See [ablation status](../results/dino_box_ablation/status.json) and the
+[run instructions](DINO_BOX_ABLATION.md).
+
 ## Other outputs
 
 `results/libero_*_smoke/` and `results/libero_integration_check/` verify software

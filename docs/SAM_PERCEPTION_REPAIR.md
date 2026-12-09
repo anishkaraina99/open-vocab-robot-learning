@@ -65,3 +65,11 @@ specific defect check, not a guarantee that all other masks are correct.
 
 Implementation references: the pinned [LIBERO instance segmentation wrapper](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/libero/envs/env_wrapper.py)
 and the [Grounding DINO base model card](https://huggingface.co/IDEA-Research/grounding-dino-base).
+
+## Follow-up to the completed tiny/base audit
+
+Use [SAM_REPAIR_WORKFLOW.md](SAM_REPAIR_WORKFLOW.md) and
+`notebooks/repair_sam_perception_colab.ipynb` for the correct-box SAM control,
+experimental candidate selection, independent training-demo validation, and the
+small RGB/boxes/masks policy comparison. This workflow does not presume the
+candidate method works; later cache/training steps reject failed validation.
