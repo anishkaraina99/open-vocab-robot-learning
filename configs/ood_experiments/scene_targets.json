@@ -1,0 +1,110 @@
+{
+  "source_commit": "7726f45",
+  "source_file": "scripts/libero/evaluate_rollouts_lc.py",
+  "SCENE_ID_TO_NAME": {
+    "1": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "2": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+    "3": "pick_up_the_butter_and_place_it_in_the_basket",
+    "4": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "5": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "6": "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "7": "pick_up_the_milk_and_place_it_in_the_basket",
+    "8": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+    "9": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "10": "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+  },
+  "SCENE_OBJECTS": {
+    "1": [
+      "alphabet soup",
+      "salad dressing",
+      "tomato sauce",
+      "milk",
+      "cream cheese",
+      "butter"
+    ],
+    "2": [
+      "bbq sauce",
+      "chocolate pudding",
+      "cream cheese",
+      "ketchup",
+      "alphabet soup",
+      "salad dressing"
+    ],
+    "3": [
+      "butter",
+      "tomato sauce",
+      "ketchup",
+      "bbq sauce",
+      "orange juice",
+      "chocolate pudding"
+    ],
+    "4": [
+      "chocolate pudding",
+      "salad dressing",
+      "ketchup",
+      "bbq sauce",
+      "orange juice",
+      "alphabet soup"
+    ],
+    "5": [
+      "cream cheese",
+      "alphabet soup",
+      "tomato sauce",
+      "orange juice",
+      "milk",
+      "butter"
+    ],
+    "6": [
+      "ketchup",
+      "alphabet soup",
+      "bbq sauce",
+      "milk",
+      "salad dressing",
+      "cream cheese"
+    ],
+    "7": [
+      "milk",
+      "orange juice",
+      "cream cheese",
+      "butter",
+      "chocolate pudding",
+      "tomato sauce"
+    ],
+    "8": [
+      "orange juice",
+      "salad dressing",
+      "ketchup",
+      "bbq sauce",
+      "butter",
+      "chocolate pudding"
+    ],
+    "9": [
+      "salad dressing",
+      "alphabet soup",
+      "tomato sauce",
+      "milk",
+      "ketchup",
+      "cream cheese"
+    ],
+    "10": [
+      "tomato sauce",
+      "orange juice",
+      "milk",
+      "bbq sauce",
+      "chocolate pudding",
+      "butter"
+    ]
+  },
+  "OBJECT_TASK_NAMES": {
+    "alphabet soup": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "bbq sauce": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+    "butter": "pick_up_the_butter_and_place_it_in_the_basket",
+    "chocolate pudding": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "cream cheese": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "ketchup": "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "milk": "pick_up_the_milk_and_place_it_in_the_basket",
+    "orange juice": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+    "salad dressing": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "tomato sauce": "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+  }
+}

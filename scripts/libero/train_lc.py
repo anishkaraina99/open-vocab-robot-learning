@@ -3,6 +3,7 @@ import os
 import sys
 import json
 import argparse
+from pathlib import Path
 import random
 
 import torch
@@ -11,7 +12,7 @@ import numpy as np
 
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "src/policies")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/policies"))
 
 from dataset_libero import LIBERODataset
 from lc_model import LanguageConditionedPolicy
@@ -60,6 +61,7 @@ def main():
         help="Use validation data for checkpoint selection."
     )
 
+    parser.add_argument("--dataset-dir", default=DATASET)
     args = parser.parse_args()
 
     # --------------------------------------------------
