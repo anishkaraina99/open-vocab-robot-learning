@@ -18,7 +18,6 @@ from dataset_libero import LIBERODataset
 from lc_model import LanguageConditionedPolicy
 from encode_text_embeddings import encode_instructions
 
-DATASET = "data/libero/libero_object"
 
 def get_instruction(task_name):
     """Convert LIBERO task filename into a natural-language instruction."""
@@ -27,6 +26,7 @@ def get_instruction(task_name):
 
 
 def main():
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--epochs", type=int, default=50)
@@ -34,14 +34,42 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--max-batches", type=int, default=None)
-    parser.add_argument("--experiment", type=int, choices=[1, 2, 3, 4, 5], required=True)
-    parser.add_argument("--run-name", type=str, default="lc_baseline")
+
+    parser.add_argument(
+        "--dataset-dir",
+        type=str,
+        required=True,
+        help="Path to the LIBERO object dataset."
+        )
+
+    parser.add_argument(
+        "--splits",
+        type=str,
+        required=True,
+        help="Path to the dataset split JSON."
+    )
+
+    parser.add_argument(
+        "--run-name",
+        type=str,
+        default="lc_baseline"
+    )
+
+    parser.add_argument(
+        "--use-validation",
+        action="store_true",
+        help="Use validation data for checkpoint selection."
+    )
 
     parser.add_argument("--dataset-dir", default=DATASET)
     args = parser.parse_args()
 
-    # Reproducibility
+    # --------------------------------------------------
+    # 1. Reproducibility
+    # --------------------------------------------------
+
     seed = 42
+
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -54,22 +82,38 @@ def main():
     )
 
     print("Training device:", device)
+    print("Validation enabled:", args.use_validation)
 
-    # Paths
-    dataset_dir = (
-        args.dataset_dir
-    )
+    # --------------------------------------------------
+    # 2. Paths
+    # --------------------------------------------------
 
-    # Experiment-specific paths
-    splits_path = (
-        f"configs/ood_experiments/experiment_{args.experiment}.json"
-    )
+    dataset_dir = args.dataset_dir
 
+    splits_path = args.splits
+
+    if not os.path.exists(splits_path):
+        raise FileNotFoundError(
+            f"Split configuration not found: {splits_path}"
+        )
+
+    # Derive normalization statistics path from split filename.
     stats_path = (
-        f"configs/ood_experiments/experiment_{args.experiment}_robot_state_stats.json"
+        os.path.splitext(splits_path)[0]
+        + "_robot_state_stats.json"
     )
 
-    run_name = f"{args.run_name}_experiment_{args.experiment}"
+    if not os.path.exists(stats_path):
+        raise FileNotFoundError(
+            f"Robot-state statistics not found: {stats_path}"
+        )
+
+    # Use split filename to identify the configuration.
+    config_name = os.path.splitext(
+        os.path.basename(splits_path)
+    )[0]
+
+    run_name = args.run_name
 
     checkpoint_dir = os.path.join(
         "checkpoints", run_name
@@ -82,18 +126,41 @@ def main():
     os.makedirs(checkpoint_dir, exist_ok=True)
     os.makedirs(results_dir, exist_ok=True)
 
-    # Load datasets
+    checkpoint_path = os.path.join(
+        checkpoint_dir, "best.pt"
+    )
+
+    # --------------------------------------------------
+    # 3. Load split manifest
+    # --------------------------------------------------
+
+    with open(splits_path, "r") as f:
+        splits = json.load(f)
+
+    for split in ["train", "test"]:
+        if split not in splits:
+            raise ValueError(
+                f"Split configuration is missing '{split}'."
+            )
+
+    if args.use_validation and "val" not in splits:
+        raise ValueError(
+            "Validation was enabled, but the split "
+            "configuration has no 'val' entry."
+        )
+
+    # --------------------------------------------------
+    # 4. Load training dataset
+    # --------------------------------------------------
+
     train_dataset = LIBERODataset(
         dataset_dir,
         splits_path,
         split="train",
     )
 
-    val_dataset = LIBERODataset(
-        dataset_dir,
-        splits_path,
-        split="val",
-    )
+    if len(train_dataset) == 0:
+        raise ValueError("Training dataset is empty.")
 
     train_loader = DataLoader(
         train_dataset,
@@ -102,31 +169,67 @@ def main():
         num_workers=args.workers,
     )
 
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=args.batch_size,
-        shuffle=False,
-        num_workers=args.workers,
-    )
-
     print("Training samples:", len(train_dataset))
-    print("Validation samples:", len(val_dataset))
 
-    # Load robot-state normalization statistics
+    # --------------------------------------------------
+    # 5. Optionally load validation dataset
+    # --------------------------------------------------
+
+    val_dataset = None
+    val_loader = None
+
+    if args.use_validation:
+
+        val_dataset = LIBERODataset(
+            dataset_dir,
+            splits_path,
+            split="val",
+        )
+
+        if len(val_dataset) == 0:
+            raise ValueError(
+                "Validation was enabled, but the validation "
+                "dataset is empty. Check your split JSON."
+            )
+
+        val_loader = DataLoader(
+            val_dataset,
+            batch_size=args.batch_size,
+            shuffle=False,
+            num_workers=args.workers,
+        )
+
+        print("Validation samples:", len(val_dataset))
+
+    else:
+        print("Validation dataset not loaded.")
+
+    # --------------------------------------------------
+    # 6. Load robot-state normalization statistics
+    # --------------------------------------------------
+
     with open(stats_path, "r") as f:
         stats = json.load(f)
 
-    # Get unique task names from the split manifest
-    with open(splits_path, "r") as f:
-        splits = json.load(f)
+    # --------------------------------------------------
+    # 7. Get task names from split manifest
+    # --------------------------------------------------
+
+    relevant_splits = ["train", "test"]
+
+    if args.use_validation:
+        relevant_splits.append("val")
 
     task_names = sorted({
         demo_path.split("/", 1)[0]
-        for split in ["train", "val", "test"]
+        for split in relevant_splits
         for demo_path in splits[split]
     })
 
-    # Precompute CLIP embeddings for each task instruction
+    # --------------------------------------------------
+    # 8. Precompute CLIP instruction embeddings
+    # --------------------------------------------------
+
     print("Encoding task instructions with CLIP...")
 
     instructions = [
@@ -141,9 +244,16 @@ def main():
         for task_name, embedding in zip(task_names, embeddings)
     }
 
-    print("Encoded", len(language_embeddings), "task instructions")
+    print(
+        "Encoded",
+        len(language_embeddings),
+        "task instructions"
+    )
 
-    # Initialize policy
+    # --------------------------------------------------
+    # 9. Initialize policy
+    # --------------------------------------------------
+
     model = LanguageConditionedPolicy(
         robot_state_dim=9,
         language_dim=512,
@@ -163,10 +273,12 @@ def main():
 
     criterion = nn.MSELoss()
 
-    # Save experiment configuration
+    # --------------------------------------------------
+    # 10. Save experiment configuration
+    # --------------------------------------------------
+
     config = {
         "run_name": run_name,
-        "experiment": args.experiment,
         "split_config": splits_path,
         "epochs": args.epochs,
         "batch_size": args.batch_size,
@@ -179,7 +291,15 @@ def main():
         "pretrained": True,
         "max_batches": args.max_batches,
         "train_samples": len(train_dataset),
-        "val_samples": len(val_dataset),
+        "val_samples": (
+            len(val_dataset) if args.use_validation else 0
+        ),
+        "use_validation": args.use_validation,
+        "checkpoint_selection": (
+            "lowest_validation_loss"
+            if args.use_validation
+            else "final_epoch"
+        ),
         "tasks": task_names,
     }
 
@@ -191,7 +311,10 @@ def main():
     history = []
     best_val = float("inf")
 
-    # Training loop
+    # --------------------------------------------------
+    # 11. Training loop
+    # --------------------------------------------------
+
     for epoch in range(args.epochs):
 
         model.train()
@@ -211,7 +334,6 @@ def main():
             states = batch["robot_state"].to(device)
             actions = batch["action"].to(device)
 
-            # Retrieve precomputed CLIP embeddings
             language = torch.stack([
                 language_embeddings[task_name]
                 for task_name in batch["task_name"]
@@ -226,52 +348,84 @@ def main():
             optimizer.step()
 
             n = images.shape[0]
+
             train_loss += loss.item() * n
             train_count += n
 
+        if train_count == 0:
+            raise ValueError(
+                "No training batches were processed. "
+                "Check --max-batches and the training dataset."
+            )
+
         avg_train = train_loss / train_count
 
-        # Validation
-        model.eval()
+        # --------------------------------------------------
+        # 12. Optional validation
+        # --------------------------------------------------
 
-        val_loss = 0.0
-        val_count = 0
+        avg_val = None
 
-        with torch.no_grad():
+        if args.use_validation:
 
-            for batch_idx, batch in enumerate(val_loader):
+            model.eval()
 
-                if (
-                    args.max_batches is not None
-                    and batch_idx >= args.max_batches
-                ):
-                    break
+            val_loss = 0.0
+            val_count = 0
 
-                images = batch["image"].to(device)
-                states = batch["robot_state"].to(device)
-                actions = batch["action"].to(device)
+            with torch.no_grad():
 
-                language = torch.stack([
-                    language_embeddings[task_name]
-                    for task_name in batch["task_name"]
-                ]).to(device)
+                for batch_idx, batch in enumerate(val_loader):
 
-                predicted = model(images, states, language)
+                    if (
+                        args.max_batches is not None
+                        and batch_idx >= args.max_batches
+                    ):
+                        break
 
-                loss = criterion(predicted, actions)
+                    images = batch["image"].to(device)
+                    states = batch["robot_state"].to(device)
+                    actions = batch["action"].to(device)
 
-                n = images.shape[0]
-                val_loss += loss.item() * n
-                val_count += n
+                    language = torch.stack([
+                        language_embeddings[task_name]
+                        for task_name in batch["task_name"]
+                    ]).to(device)
 
-        avg_val = val_loss / val_count
+                    predicted = model(images, states, language)
 
-        print(
-            f"Epoch {epoch + 1}/{args.epochs} | "
-            f"Train MSE: {avg_train:.6f} | "
-            f"Val MSE: {avg_val:.6f}",
-            flush=True,
-        )
+                    loss = criterion(predicted, actions)
+
+                    n = images.shape[0]
+
+                    val_loss += loss.item() * n
+                    val_count += n
+
+            if val_count == 0:
+                raise ValueError(
+                    "No validation batches were processed."
+                )
+
+            avg_val = val_loss / val_count
+
+            print(
+                f"Epoch {epoch + 1}/{args.epochs} | "
+                f"Train MSE: {avg_train:.6f} | "
+                f"Val MSE: {avg_val:.6f}",
+                flush=True,
+            )
+
+        else:
+
+            print(
+                f"Epoch {epoch + 1}/{args.epochs} | "
+                f"Train MSE: {avg_train:.6f}",
+                flush=True,
+            )
+
+        # --------------------------------------------------
+        # 13. Record training history
+        # --------------------------------------------------
 
         history.append({
             "epoch": epoch + 1,
@@ -279,40 +433,74 @@ def main():
             "val_mse": avg_val,
         })
 
-        # Save best model
-        if avg_val < best_val:
+        # --------------------------------------------------
+        # 14. Checkpoint selection
+        # --------------------------------------------------
 
-            best_val = avg_val
+        if args.use_validation:
 
+            # Save checkpoint with lowest validation MSE.
+            if avg_val < best_val:
+
+                best_val = avg_val
+
+                torch.save(
+                    {
+                        "model_state_dict": model.state_dict(),
+                        "optimizer_state_dict": optimizer.state_dict(),
+                        "epoch": epoch + 1,
+                        "val_mse": avg_val,
+                        "config": config,
+                    },
+                    checkpoint_path,
+                )
+
+                print(
+                    f"  Saved new best checkpoint "
+                    f"(Val MSE: {best_val:.6f})",
+                    flush=True,
+                )
+
+        else:
+
+            # Without validation, save the final epoch.
             torch.save(
                 {
                     "model_state_dict": model.state_dict(),
                     "optimizer_state_dict": optimizer.state_dict(),
                     "epoch": epoch + 1,
-                    "val_mse": avg_val,
+                    "val_mse": None,
                     "config": config,
                 },
-                os.path.join(checkpoint_dir, "best.pt"),
+                checkpoint_path,
             )
 
-            print(
-                f"  Saved new best checkpoint "
-                f"(Val MSE: {best_val:.6f})",
-                flush=True,
-            )
+        # --------------------------------------------------
+        # 15. Save training history
+        # --------------------------------------------------
 
-        # Save training history
         with open(
             os.path.join(results_dir, "history.json"), "w"
         ) as f:
             json.dump(history, f, indent=2)
 
+    # --------------------------------------------------
+    # 16. Cleanup
+    # --------------------------------------------------
+
     train_dataset.close()
-    val_dataset.close()
+
+    if val_dataset is not None:
+        val_dataset.close()
 
     print("\nTraining complete!")
-    print("Best validation MSE:", best_val)
-    print("Checkpoint:", os.path.join(checkpoint_dir, "best.pt"))
+
+    if args.use_validation:
+        print("Best validation MSE:", best_val)
+    else:
+        print("Checkpoint selected from final epoch:", args.epochs)
+
+    print("Checkpoint:", checkpoint_path)
 
 
 if __name__ == "__main__":
