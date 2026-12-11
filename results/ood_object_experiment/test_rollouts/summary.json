@@ -1,0 +1,359 @@
+{
+  "checkpoint": "checkpoints/ood_object_experiment/best.pt",
+  "dataset_dir": "/content/drive/MyDrive/DL for Robotics/DL Robotics Final Project/LIBERO Baseline/open-vocab-robot-learning/LIBERO/libero/datasets/libero_object",
+  "split_file": "configs/ood_experiments/ood_object_experiment.json",
+  "split": "test",
+  "initial_state_source": "test demo simulator states[0]",
+  "benchmark": "libero_object",
+  "evaluation_objects": {
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket": [
+      "bbq sauce",
+      "chocolate pudding",
+      "alphabet soup",
+      "salad dressing"
+    ],
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": [
+      "bbq sauce",
+      "chocolate pudding",
+      "alphabet soup",
+      "salad dressing"
+    ]
+  },
+  "num_tasks": 2,
+  "num_episodes": 24,
+  "num_successes": 1,
+  "success_rate": 0.041666666666666664,
+  "horizon": 400,
+  "task_object_results": {
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket__bbq_sauce": {
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket__chocolate_pudding": {
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket__alphabet_soup": {
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket__salad_dressing": {
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket__bbq_sauce": {
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket__chocolate_pudding": {
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "episodes": 3,
+      "successes": 1,
+      "success_rate": 0.3333333333333333,
+      "average_success_steps": 287.0
+    },
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket__alphabet_soup": {
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    },
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket__salad_dressing": {
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "episodes": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "average_success_steps": null
+    }
+  },
+  "episodes": [
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004433661699295044,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_4_bbq_sauce.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004433661699295044,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_4_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004433661699295044,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_4_alphabet_soup.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004433661699295044,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_4_salad_dressing.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_32",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0032849423587322235,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_32_bbq_sauce.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_32"
+    },
+    {
+      "demo": "demo_32",
+      "success": false,
+      "steps": 363,
+      "initial_state_max_abs_error": 0.0032849423587322235,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_32_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_32"
+    },
+    {
+      "demo": "demo_32",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0032849423587322235,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_32_alphabet_soup.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_32"
+    },
+    {
+      "demo": "demo_32",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0032849423587322235,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_32_salad_dressing.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_32"
+    },
+    {
+      "demo": "demo_37",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021733753383159637,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_37_bbq_sauce.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_37"
+    },
+    {
+      "demo": "demo_37",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021733753383159637,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_37_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_37"
+    },
+    {
+      "demo": "demo_37",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021733753383159637,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_37_alphabet_soup.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_37"
+    },
+    {
+      "demo": "demo_37",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021733753383159637,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_bbq_sauce_and_place_it_in_the_basket/demo_37_salad_dressing.mp4",
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_37"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004051543772220612,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_4_bbq_sauce.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004051543772220612,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_4_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004051543772220612,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_4_alphabet_soup.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_4",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.004051543772220612,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_4_salad_dressing.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_4"
+    },
+    {
+      "demo": "demo_34",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021765679121017456,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_34_bbq_sauce.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_34"
+    },
+    {
+      "demo": "demo_34",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021765679121017456,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_34_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_34"
+    },
+    {
+      "demo": "demo_34",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021765679121017456,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_34_alphabet_soup.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_34"
+    },
+    {
+      "demo": "demo_34",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.0021765679121017456,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_34_salad_dressing.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_34"
+    },
+    {
+      "demo": "demo_41",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.003786756657063961,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_41_bbq_sauce.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "bbq sauce",
+      "instruction": "Pick up the bbq sauce and place it in the basket.",
+      "initial_demo": "demo_41"
+    },
+    {
+      "demo": "demo_41",
+      "success": true,
+      "steps": 287,
+      "initial_state_max_abs_error": 0.003786756657063961,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_41_chocolate_pudding.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "chocolate pudding",
+      "instruction": "Pick up the chocolate pudding and place it in the basket.",
+      "initial_demo": "demo_41"
+    },
+    {
+      "demo": "demo_41",
+      "success": false,
+      "steps": 172,
+      "initial_state_max_abs_error": 0.003786756657063961,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_41_alphabet_soup.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "alphabet soup",
+      "instruction": "Pick up the alphabet soup and place it in the basket.",
+      "initial_demo": "demo_41"
+    },
+    {
+      "demo": "demo_41",
+      "success": false,
+      "steps": 400,
+      "initial_state_max_abs_error": 0.003786756657063961,
+      "video": "results/ood_object_experiment/test_rollouts/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/demo_41_salad_dressing.mp4",
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "target_object": "salad dressing",
+      "instruction": "Pick up the salad dressing and place it in the basket.",
+      "initial_demo": "demo_41"
+    }
+  ]
+}

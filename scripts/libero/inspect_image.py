@@ -12,23 +12,24 @@ for root, dirs, files in os.walk(DATASET_PATH):
             hdf5_files.append(os.path.join(root, file))
 
 print(f"Found {len(hdf5_files)} HDF5 files")
-print(hdf5_files[:5])
+print(hdf5_files)
 
-demo_path = hdf5_files[0]
+demo_path = hdf5_files[9]
+print(demo_path)
 
-with h5py.File(demo_path, "r") as f:
-    def print_structure(name, obj):
-        if isinstance(obj, h5py.Dataset):
-            print(f"{name}: shape={obj.shape}, dtype={obj.dtype}")
-        else:
-            print(name)
+# with h5py.File(demo_path, "r") as f:
+#     def print_structure(name, obj):
+#         if isinstance(obj, h5py.Dataset):
+#             print(f"{name}: shape={obj.shape}, dtype={obj.dtype}")
+#         else:
+#             print(name)
 
-    f.visititems(print_structure)
+#     f.visititems(print_structure)
 
 import matplotlib.pyplot as plt
 
 with h5py.File(demo_path, "r") as f:
-    image = f["data/demo_0/obs/agentview_rgb"][0]
+    image = f["data/demo_31/obs/agentview_rgb"][0]
 
 plt.figure(figsize=(8, 6))
 plt.imshow(image)
@@ -57,5 +58,3 @@ with h5py.File(demo_path, "r") as f:
 
     plt.tight_layout()
     plt.show()
-
-

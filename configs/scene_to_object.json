@@ -1,0 +1,12 @@
+{
+    "1" : ["alphabet soup", "salad dressing", "tomato sauce", "milk", "cream cheese", "butter"],
+    "2" : ["bbq sauce", "pudding", "cream cheese", "ketchup", "alphabet soup", "salad dressing"],
+    "3" : ["butter", "tomato sauce", "ketchup", "bbq sauce", "oj", "pudding"],
+    "4" : ["pudding", "salad dressing", "ketchup", "bbq sauce", "oj", "alphabet soup"],
+    "5" : ["cream cheese", "alphabet soup", "tomato sauce", "oj", "milk", "butter"],
+    "6" : ["ketchup", "alphabet soup", "bbq sauce", "milk", "salad dressing", "cream cheese"],
+    "7" : ["milk", "oj", "cream cheese", "butter", "pudding", "tomato sauce"],
+    "8" : ["oj", "salad dressing", "ketchup", "bbq sauce", "butter", "pudding"],
+    "9" : ["salad dressing", "alphabet soup", "tomato sauce", "milk", "ketchup", "cream cheese"],
+    "10" : ["tomato sauce", "oj", "milk", "bbq sauce", "pudding", "butter"]
+}

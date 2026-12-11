@@ -6,8 +6,8 @@ import numpy as np
 
 DATASET = "/Users/anabellafalk/cs6758/LIBERO/libero/datasets/libero_object"
 
-SPLITS = f"configs/ood_experiments/ood_object_experiment.json" 
-OUTPUT = f"configs/ood_experiments/ood_object_robot_state_stats.json"
+SPLITS = f"configs/ood_experiments/ood_scene_experiment.json" 
+OUTPUT = f"configs/ood_experiments/ood_scene_experiment_robot_state_stats.json"
 
 with open(SPLITS, "r") as f:
     splits = json.load(f)
