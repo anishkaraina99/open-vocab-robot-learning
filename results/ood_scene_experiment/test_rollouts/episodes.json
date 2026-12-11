@@ -1,0 +1,233 @@
+[
+  {
+    "demo": "demo_4",
+    "success": true,
+    "steps": 157,
+    "initial_state_max_abs_error": 0.003864345606416464,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_milk_and_place_it_in_the_basket/demo_4_milk.mp4",
+    "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_4"
+  },
+  {
+    "demo": "demo_34",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002174660563468933,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_milk_and_place_it_in_the_basket/demo_34_milk.mp4",
+    "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_34"
+  },
+  {
+    "demo": "demo_41",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0024951547384262085,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_milk_and_place_it_in_the_basket/demo_41_milk.mp4",
+    "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_41"
+  },
+  {
+    "demo": "demo_4",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0055319517850875854,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_4_milk.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_4"
+  },
+  {
+    "demo": "demo_4",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0055319517850875854,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_4_alphabet_soup.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_4"
+  },
+  {
+    "demo": "demo_4",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0055319517850875854,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_4_salad_dressing.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_4"
+  },
+  {
+    "demo": "demo_32",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.003753271186724305,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_32_milk.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_32"
+  },
+  {
+    "demo": "demo_32",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.003753271186724305,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_32_alphabet_soup.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_32"
+  },
+  {
+    "demo": "demo_32",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.003753271186724305,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_32_salad_dressing.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_32"
+  },
+  {
+    "demo": "demo_37",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0050947717390954494,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_37_milk.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_37"
+  },
+  {
+    "demo": "demo_37",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0050947717390954494,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_37_alphabet_soup.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_37"
+  },
+  {
+    "demo": "demo_37",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0050947717390954494,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_alphabet_soup_and_place_it_in_the_basket/demo_37_salad_dressing.mp4",
+    "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_37"
+  },
+  {
+    "demo": "demo_25",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0021746307611465454,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_25_milk.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_25"
+  },
+  {
+    "demo": "demo_25",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0021746307611465454,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_25_alphabet_soup.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_25"
+  },
+  {
+    "demo": "demo_25",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.0021746307611465454,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_25_salad_dressing.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_25"
+  },
+  {
+    "demo": "demo_36",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002173677086830139,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_36_milk.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_36"
+  },
+  {
+    "demo": "demo_36",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002173677086830139,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_36_alphabet_soup.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_36"
+  },
+  {
+    "demo": "demo_36",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002173677086830139,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_36_salad_dressing.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_36"
+  },
+  {
+    "demo": "demo_47",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002774348482489586,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_47_milk.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "milk",
+    "instruction": "Pick up the milk and place it in the basket.",
+    "initial_demo": "demo_47"
+  },
+  {
+    "demo": "demo_47",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002774348482489586,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_47_alphabet_soup.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "alphabet soup",
+    "instruction": "Pick up the alphabet soup and place it in the basket.",
+    "initial_demo": "demo_47"
+  },
+  {
+    "demo": "demo_47",
+    "success": false,
+    "steps": 400,
+    "initial_state_max_abs_error": 0.002774348482489586,
+    "video": "results/ood_scene_experiment/test_rollouts/pick_up_the_salad_dressing_and_place_it_in_the_basket/demo_47_salad_dressing.mp4",
+    "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+    "target_object": "salad dressing",
+    "instruction": "Pick up the salad dressing and place it in the basket.",
+    "initial_demo": "demo_47"
+  }
+]
