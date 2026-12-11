@@ -15,7 +15,7 @@ TEST_DEMOS_PER_SCENE = 3
 
 # Experiment scene IDs, independent of LIBERO benchmark ordering.
 HELDOUT_SCENES = [1, 9]
-TEST_SCENES = [2, 6]
+TEST_SCENES = [2, 4]
 
 SCENE_ID_TO_NAME = {
     1: "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
